@@ -3,7 +3,15 @@
 A soft-UI (neumorphism) theme with **light and dark modes**, built only on Home Assistant's
 standard theme variables, so it works on any dashboard and with any integration.
 
-![Inspiration](docs/inspiration/ex03.jpg)
+## Preview
+
+Real rendering on a Home Assistant 2026.12 instance (core cards, Mushroom chips, graphs).
+
+| Light | Dark |
+|---|---|
+| ![Light mode](docs/screenshots/light.png) | ![Dark mode](docs/screenshots/dark.png) |
+
+Design references are kept in [docs/inspiration](docs/inspiration).
 
 ## Variants
 
@@ -21,10 +29,10 @@ setting (Profile → Theme → Light / Dark / Auto).
 ## Installation
 
 ### HACS
-1. HACS → ⋮ → Custom repositories → add this repository, category **Dashboard**
-   (themes live in the `themes/` folder).
-2. Install **Neumorphic Theme**, then restart Home Assistant or call
-   `frontend.reload_themes`.
+1. Click: [![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=gaetan-cordonnier&repository=ha-neumorphic-theme&category=theme)
+   or HACS → ⋮ → Custom repositories → add this repository with category **Theme**.
+2. Download **Neumorphic Theme** (themes are reloaded automatically).
+3. Profile → Theme → choose **Neumorphic**.
 
 ### Manual
 1. Make sure `configuration.yaml` has:
