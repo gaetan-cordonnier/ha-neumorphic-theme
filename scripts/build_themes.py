@@ -57,6 +57,12 @@ SURFACES = {
 }
 
 
+def rgba(hex_color, alpha):
+    h = hex_color.lstrip("#")
+    r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    return f"rgba({r}, {g}, {b}, {alpha})"
+
+
 def q(v):
     return '"' + str(v).replace('"', '\\"') + '"'
 
@@ -90,10 +96,13 @@ def mode_vars(mode, accent):
     v["nm-shadow-dark"] = sd
     v["nm-shadow-light"] = sl
     v["nm-accent"] = acc
-    v["nm-raised"] = f"9px 9px 18px {sd}, -9px -9px 18px {sl}"
-    v["nm-raised-sm"] = f"5px 5px 10px {sd}, -5px -5px 10px {sl}"
-    v["nm-inset"] = f"inset 6px 6px 12px {sd}, inset -6px -6px 12px {sl}"
-    v["nm-inset-sm"] = f"inset 3px 3px 6px {sd}, inset -3px -3px 6px {sl}"
+    # Éclairage peu incliné : reflet haut/gauche marqué, ombre bas/droite courte et atténuée
+    # (évite l'effet « bouton plastique » sur les bords bas et droit des tuiles).
+    sd_soft = rgba(sd, 0.7)
+    v["nm-raised"] = f"-6px -6px 12px {sl}, 4px 4px 10px {sd_soft}"
+    v["nm-raised-sm"] = f"-4px -4px 8px {sl}, 3px 3px 7px {sd_soft}"
+    v["nm-inset"] = f"inset 5px 5px 10px {sd_soft}, inset -5px -5px 10px {sl}"
+    v["nm-inset-sm"] = f"inset 3px 3px 6px {sd_soft}, inset -3px -3px 6px {sl}"
 
     # Couleurs de base
     v["primary-color"] = acc
@@ -109,6 +118,8 @@ def mode_vars(mode, accent):
     v["secondary-text-color"] = s["text2"]
     v["disabled-text-color"] = s["disabled"]
     v["text-primary-color"] = on_acc
+    # Initiales du badge utilisateur (sinon #212121 par défaut, invisible en sombre)
+    v["text-light-primary-color"] = s["text"]
     v["divider-color"] = s["divider"]
     v["outline-color"] = s["divider"]
     v["outline-hover-color"] = acc
