@@ -79,9 +79,11 @@ ha-tab-group-tab[active]::part(base) {
     "card-mod-card": """\
 ha-card { transition: box-shadow .25s ease; text-shadow: var(--nm-engrave-text); }
 ha-tile-icon, ha-state-icon, ha-icon, ha-svg-icon, state-badge { filter: var(--nm-engrave-icon); }
-/* Bouton inactif : rond, en relief, bombé ; bouton actif / appuyé : en creux */
-ha-tile-icon { --tile-icon-size: 30px; border-radius: 50%; background: var(--nm-btn-bg); box-shadow: var(--nm-btn); --tile-icon-opacity: 0; }
-ha-card.active ha-tile-icon { background: var(--nm-bg); box-shadow: var(--nm-inset-sm); }
+/* Entités commandables (lumière, prise…) : vrai bouton rond, en relief (éteint) ou en creux (allumé).
+   Capteurs et autres entités en lecture seule : icône plate. */
+ha-tile-icon { border-radius: 50%; }
+ha-tile-icon[interactive] { --tile-icon-size: 30px; background: var(--nm-btn-bg); box-shadow: var(--nm-btn); --tile-icon-opacity: 0; }
+ha-card.active ha-tile-icon[interactive] { background: var(--nm-bg); box-shadow: var(--nm-inset-sm); }
 ha-state-control-climate-temperature { position: relative; isolation: isolate; }
 ha-state-control-climate-temperature::before {
   content: ""; position: absolute; inset: 13%; border-radius: 50%;
