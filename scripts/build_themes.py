@@ -90,8 +90,8 @@ ha-state-control-climate-temperature::before {
 ha-state-control-climate-temperature::after {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: radial-gradient(ellipse 33% 33% at 50% 50%, var(--nm-knob-hi) 0, var(--nm-bg) 65%, var(--nm-knob-edge) 98%, transparent 100%),
-    radial-gradient(ellipse 7.14% 7.14% at 39.3% 87.5%, var(--nm-knob-hi) 0, var(--nm-bg) 65%, var(--nm-knob-edge) 98%, transparent 100%),
-    radial-gradient(ellipse 7.14% 7.14% at 60.7% 87.5%, var(--nm-knob-hi) 0, var(--nm-bg) 65%, var(--nm-knob-edge) 98%, transparent 100%);
+    radial-gradient(ellipse 8.14% 8.14% at 39.3% 87.5%, var(--nm-knob-hi) 0, var(--nm-bg) 55%, var(--nm-knob-edge) 85%, var(--nm-bg) 88%, var(--nm-knob-ring) 91%, var(--nm-knob-ring) 95%, transparent 96%),
+    radial-gradient(ellipse 8.14% 8.14% at 60.7% 87.5%, var(--nm-knob-hi) 0, var(--nm-bg) 55%, var(--nm-knob-edge) 85%, var(--nm-bg) 88%, var(--nm-knob-ring) 91%, var(--nm-knob-ring) 95%, transparent 96%);
   filter: var(--nm-knob-filter);
 }
 ha-state-control-climate-temperature { --ha-outlined-icon-button-outline-color: transparent; --ha-icon-button-border: none; }
@@ -171,12 +171,15 @@ def mode_vars(mode, accent):
     v["nm-engrave-text"] = eng_text
     v["nm-engrave-icon"] = eng_icon
     v["nm-knob-well"] = f"inset 8px 8px 16px {well_dark}, inset -8px -8px 16px {well_light}"
+    # Liseré gris très fin : le vide entre le bouton plein et son alésage
+    ring = rgba(sd, 0.13) if mode == "light" else rgba("#000000", 0.45)
+    v["nm-knob-ring"] = ring
     if mode == "light":
         v["nm-btn-bg"] = "linear-gradient(145deg, #ffffff 0%, #f2f5f8 55%, #e6eaef 100%)"
-        v["nm-btn"] = f"-6px -6px 12px {sl}, 6px 6px 12px {dk}, inset 1px 1px 2px #ffffff, inset -2px -2px 4px {rgba(sd, 0.06)}"
+        v["nm-btn"] = f"0 0 0 2px {s['bg']}, 0 0 0 3px {ring}, -6px -6px 12px {sl}, 6px 6px 12px {dk}, inset 1px 1px 2px #ffffff, inset -2px -2px 4px {rgba(sd, 0.06)}"
     else:
         v["nm-btn-bg"] = f"linear-gradient(145deg, {rgba('#ffffff', 0.07)} 0%, {s['bg']} 55%, {s['track']} 100%), {s['bg']}"
-        v["nm-btn"] = f"-5px -5px 10px {sl}, 6px 6px 12px {dk}, inset 1px 1px 2px {rgba('#ffffff', 0.08)}, inset -2px -2px 4px {rgba('#000000', 0.3)}"
+        v["nm-btn"] = f"0 0 0 2px {s['bg']}, 0 0 0 3px {ring}, -5px -5px 10px {sl}, 6px 6px 12px {dk}, inset 1px 1px 2px {rgba('#ffffff', 0.08)}, inset -2px -2px 4px {rgba('#000000', 0.3)}"
     v["nm-knob-hi"] = "#fafbfd" if mode == "light" else rgba("#ffffff", 0.10)
     v["nm-knob-edge"] = "#e1e6ec" if mode == "light" else s["track"]
     v["nm-knob-filter"] = (f"drop-shadow(-5px -5px 6px {sl}) drop-shadow(6px 6px 7px " + (rgba(sd, 0.22) if mode == "light" else rgba(sd, 0.9)) + ")")
