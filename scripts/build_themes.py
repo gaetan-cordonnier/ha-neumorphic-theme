@@ -84,6 +84,14 @@ ha-tile-icon, ha-state-icon, ha-icon, ha-svg-icon, state-badge { filter: var(--n
 ha-tile-icon { border-radius: 50%; }
 ha-tile-icon[interactive] { --tile-icon-size: 30px; background: var(--nm-btn-bg); box-shadow: var(--nm-btn); --tile-icon-opacity: 0; }
 ha-card.active ha-tile-icon[interactive] { background: var(--nm-bg); box-shadow: var(--nm-inset-sm); }
+/* Carte Alarmo : segment actif enfoncé dans un rail creux, clavier en boutons ronds */
+alarmo-card { --selected-color: var(--nm-pressed-accent); }
+alarmo-actions-bar { border-radius: 16px; box-shadow: var(--nm-inset-sm); }
+alarmo-button.numberKey, alarmo-button.clear {
+  --alarmo-button-border-radius: 50%; --alarmo-button-border-color: transparent;
+  --alarmo-button-background-color: var(--nm-btn-bg); --alarmo-button-color: var(--primary-text-color);
+  border-radius: 50%; box-shadow: var(--nm-btn); text-shadow: var(--nm-engrave-text);
+}
 ha-state-control-climate-temperature { position: relative; isolation: isolate; }
 ha-state-control-climate-temperature::before {
   content: ""; position: absolute; inset: 13%; border-radius: 50%;
@@ -182,6 +190,12 @@ def mode_vars(mode, accent):
     else:
         v["nm-btn-bg"] = f"linear-gradient(145deg, {rgba('#ffffff', 0.04)} 0%, {s['bg']} 60%, {s['track']} 100%), {s['bg']}"
         v["nm-btn"] = f"0 0 0 2px {s['bg']}, 0 0 0 3px {ring}, -5px -5px 10px {sl}, 6px 6px 12px {dk}, inset 1px 1px 2px {rgba('#ffffff', 0.08)}, inset -2px -2px 4px {rgba('#000000', 0.3)}"
+    # Segment actif façon « enfoncé » (dégradés : l'ombre intérieure ne passe pas dans les composants isolés)
+    hi = "rgba(255, 255, 255, 0.28)" if mode == "light" else "rgba(255, 255, 255, 0.12)"
+    v["nm-pressed-accent"] = (
+        f"linear-gradient(180deg, {rgba(sd, 0.30 if mode == 'light' else 0.55)} 0%, {rgba(sd, 0.08)} 18%, {rgba(sd, 0)} 40%), "
+        f"linear-gradient(90deg, {rgba(sd, 0.26 if mode == 'light' else 0.5)} 0%, {rgba(sd, 0.06)} 16%, {rgba(sd, 0)} 36%, rgba(255, 255, 255, 0) 84%, {hi} 100%), {acc}"
+    )
     v["nm-knob-hi"] = "#fafbfd" if mode == "light" else rgba("#ffffff", 0.10)
     v["nm-knob-edge"] = "#e1e6ec" if mode == "light" else s["track"]
     v["nm-knob-filter"] = (f"drop-shadow(-5px -5px 6px {sl}) drop-shadow(6px 6px 7px " + (rgba(sd, 0.22) if mode == "light" else rgba(sd, 0.9)) + ")")

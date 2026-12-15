@@ -33,6 +33,14 @@ Neumorphic:
     ha-tile-icon { border-radius: 50%; }
     ha-tile-icon[interactive] { --tile-icon-size: 30px; background: var(--nm-btn-bg); box-shadow: var(--nm-btn); --tile-icon-opacity: 0; }
     ha-card.active ha-tile-icon[interactive] { background: var(--nm-bg); box-shadow: var(--nm-inset-sm); }
+    /* Carte Alarmo : segment actif enfoncé dans un rail creux, clavier en boutons ronds */
+    alarmo-card { --selected-color: var(--nm-pressed-accent); }
+    alarmo-actions-bar { border-radius: 16px; box-shadow: var(--nm-inset-sm); }
+    alarmo-button.numberKey, alarmo-button.clear {
+      --alarmo-button-border-radius: 50%; --alarmo-button-border-color: transparent;
+      --alarmo-button-background-color: var(--nm-btn-bg); --alarmo-button-color: var(--primary-text-color);
+      border-radius: 50%; box-shadow: var(--nm-btn); text-shadow: var(--nm-engrave-text);
+    }
     ha-state-control-climate-temperature { position: relative; isolation: isolate; }
     ha-state-control-climate-temperature::before {
       content: ""; position: absolute; inset: 13%; border-radius: 50%;
@@ -67,6 +75,7 @@ Neumorphic:
       nm-knob-ring: "rgba(13, 39, 80, 0.07)"
       nm-btn-bg: "linear-gradient(145deg, #f7f9fb 0%, #f3f5f8 100%)"
       nm-btn: "0 0 0 2px #edf1f4, 0 0 0 3px rgba(13, 39, 80, 0.07), -5px -5px 10px #ffffff, 5px 5px 10px rgba(13, 39, 80, 0.15), inset 1px 1px 1px rgba(255, 255, 255, 0.9), inset -1px -1px 2px rgba(13, 39, 80, 0.03)"
+      nm-pressed-accent: "linear-gradient(180deg, rgba(13, 39, 80, 0.3) 0%, rgba(13, 39, 80, 0.08) 18%, rgba(13, 39, 80, 0) 40%), linear-gradient(90deg, rgba(13, 39, 80, 0.26) 0%, rgba(13, 39, 80, 0.06) 16%, rgba(13, 39, 80, 0) 36%, rgba(255, 255, 255, 0) 84%, rgba(255, 255, 255, 0.28) 100%), #4cbf9d"
       nm-knob-hi: "#fafbfd"
       nm-knob-edge: "#e1e6ec"
       nm-knob-filter: "drop-shadow(-5px -5px 6px #ffffff) drop-shadow(6px 6px 7px rgba(13, 39, 80, 0.22))"
@@ -206,6 +215,7 @@ Neumorphic:
       nm-knob-ring: "rgba(0, 0, 0, 0.45)"
       nm-btn-bg: "linear-gradient(145deg, rgba(255, 255, 255, 0.04) 0%, #2a2d33 60%, #212429 100%), #2a2d33"
       nm-btn: "0 0 0 2px #2a2d33, 0 0 0 3px rgba(0, 0, 0, 0.45), -5px -5px 10px #383c44, 6px 6px 12px rgba(23, 25, 29, 0.75), inset 1px 1px 2px rgba(255, 255, 255, 0.08), inset -2px -2px 4px rgba(0, 0, 0, 0.3)"
+      nm-pressed-accent: "linear-gradient(180deg, rgba(23, 25, 29, 0.55) 0%, rgba(23, 25, 29, 0.08) 18%, rgba(23, 25, 29, 0) 40%), linear-gradient(90deg, rgba(23, 25, 29, 0.5) 0%, rgba(23, 25, 29, 0.06) 16%, rgba(23, 25, 29, 0) 36%, rgba(255, 255, 255, 0) 84%, rgba(255, 255, 255, 0.12) 100%), #6fdcbc"
       nm-knob-hi: "rgba(255, 255, 255, 0.1)"
       nm-knob-edge: "#212429"
       nm-knob-filter: "drop-shadow(-5px -5px 6px #383c44) drop-shadow(6px 6px 7px rgba(23, 25, 29, 0.9))"
@@ -363,6 +373,14 @@ Neumorphic Indigo:
     ha-tile-icon { border-radius: 50%; }
     ha-tile-icon[interactive] { --tile-icon-size: 30px; background: var(--nm-btn-bg); box-shadow: var(--nm-btn); --tile-icon-opacity: 0; }
     ha-card.active ha-tile-icon[interactive] { background: var(--nm-bg); box-shadow: var(--nm-inset-sm); }
+    /* Carte Alarmo : segment actif enfoncé dans un rail creux, clavier en boutons ronds */
+    alarmo-card { --selected-color: var(--nm-pressed-accent); }
+    alarmo-actions-bar { border-radius: 16px; box-shadow: var(--nm-inset-sm); }
+    alarmo-button.numberKey, alarmo-button.clear {
+      --alarmo-button-border-radius: 50%; --alarmo-button-border-color: transparent;
+      --alarmo-button-background-color: var(--nm-btn-bg); --alarmo-button-color: var(--primary-text-color);
+      border-radius: 50%; box-shadow: var(--nm-btn); text-shadow: var(--nm-engrave-text);
+    }
     ha-state-control-climate-temperature { position: relative; isolation: isolate; }
     ha-state-control-climate-temperature::before {
       content: ""; position: absolute; inset: 13%; border-radius: 50%;
@@ -397,6 +415,7 @@ Neumorphic Indigo:
       nm-knob-ring: "rgba(13, 39, 80, 0.07)"
       nm-btn-bg: "linear-gradient(145deg, #f7f9fb 0%, #f3f5f8 100%)"
       nm-btn: "0 0 0 2px #edf1f4, 0 0 0 3px rgba(13, 39, 80, 0.07), -5px -5px 10px #ffffff, 5px 5px 10px rgba(13, 39, 80, 0.15), inset 1px 1px 1px rgba(255, 255, 255, 0.9), inset -1px -1px 2px rgba(13, 39, 80, 0.03)"
+      nm-pressed-accent: "linear-gradient(180deg, rgba(13, 39, 80, 0.3) 0%, rgba(13, 39, 80, 0.08) 18%, rgba(13, 39, 80, 0) 40%), linear-gradient(90deg, rgba(13, 39, 80, 0.26) 0%, rgba(13, 39, 80, 0.06) 16%, rgba(13, 39, 80, 0) 36%, rgba(255, 255, 255, 0) 84%, rgba(255, 255, 255, 0.28) 100%), #6c74d6"
       nm-knob-hi: "#fafbfd"
       nm-knob-edge: "#e1e6ec"
       nm-knob-filter: "drop-shadow(-5px -5px 6px #ffffff) drop-shadow(6px 6px 7px rgba(13, 39, 80, 0.22))"
@@ -536,6 +555,7 @@ Neumorphic Indigo:
       nm-knob-ring: "rgba(0, 0, 0, 0.45)"
       nm-btn-bg: "linear-gradient(145deg, rgba(255, 255, 255, 0.04) 0%, #2a2d33 60%, #212429 100%), #2a2d33"
       nm-btn: "0 0 0 2px #2a2d33, 0 0 0 3px rgba(0, 0, 0, 0.45), -5px -5px 10px #383c44, 6px 6px 12px rgba(23, 25, 29, 0.75), inset 1px 1px 2px rgba(255, 255, 255, 0.08), inset -2px -2px 4px rgba(0, 0, 0, 0.3)"
+      nm-pressed-accent: "linear-gradient(180deg, rgba(23, 25, 29, 0.55) 0%, rgba(23, 25, 29, 0.08) 18%, rgba(23, 25, 29, 0) 40%), linear-gradient(90deg, rgba(23, 25, 29, 0.5) 0%, rgba(23, 25, 29, 0.06) 16%, rgba(23, 25, 29, 0) 36%, rgba(255, 255, 255, 0) 84%, rgba(255, 255, 255, 0.12) 100%), #8f97f2"
       nm-knob-hi: "rgba(255, 255, 255, 0.1)"
       nm-knob-edge: "#212429"
       nm-knob-filter: "drop-shadow(-5px -5px 6px #383c44) drop-shadow(6px 6px 7px rgba(23, 25, 29, 0.9))"
@@ -693,6 +713,14 @@ Neumorphic Ocean:
     ha-tile-icon { border-radius: 50%; }
     ha-tile-icon[interactive] { --tile-icon-size: 30px; background: var(--nm-btn-bg); box-shadow: var(--nm-btn); --tile-icon-opacity: 0; }
     ha-card.active ha-tile-icon[interactive] { background: var(--nm-bg); box-shadow: var(--nm-inset-sm); }
+    /* Carte Alarmo : segment actif enfoncé dans un rail creux, clavier en boutons ronds */
+    alarmo-card { --selected-color: var(--nm-pressed-accent); }
+    alarmo-actions-bar { border-radius: 16px; box-shadow: var(--nm-inset-sm); }
+    alarmo-button.numberKey, alarmo-button.clear {
+      --alarmo-button-border-radius: 50%; --alarmo-button-border-color: transparent;
+      --alarmo-button-background-color: var(--nm-btn-bg); --alarmo-button-color: var(--primary-text-color);
+      border-radius: 50%; box-shadow: var(--nm-btn); text-shadow: var(--nm-engrave-text);
+    }
     ha-state-control-climate-temperature { position: relative; isolation: isolate; }
     ha-state-control-climate-temperature::before {
       content: ""; position: absolute; inset: 13%; border-radius: 50%;
@@ -727,6 +755,7 @@ Neumorphic Ocean:
       nm-knob-ring: "rgba(13, 39, 80, 0.07)"
       nm-btn-bg: "linear-gradient(145deg, #f7f9fb 0%, #f3f5f8 100%)"
       nm-btn: "0 0 0 2px #edf1f4, 0 0 0 3px rgba(13, 39, 80, 0.07), -5px -5px 10px #ffffff, 5px 5px 10px rgba(13, 39, 80, 0.15), inset 1px 1px 1px rgba(255, 255, 255, 0.9), inset -1px -1px 2px rgba(13, 39, 80, 0.03)"
+      nm-pressed-accent: "linear-gradient(180deg, rgba(13, 39, 80, 0.3) 0%, rgba(13, 39, 80, 0.08) 18%, rgba(13, 39, 80, 0) 40%), linear-gradient(90deg, rgba(13, 39, 80, 0.26) 0%, rgba(13, 39, 80, 0.06) 16%, rgba(13, 39, 80, 0) 36%, rgba(255, 255, 255, 0) 84%, rgba(255, 255, 255, 0.28) 100%), #2f8fd1"
       nm-knob-hi: "#fafbfd"
       nm-knob-edge: "#e1e6ec"
       nm-knob-filter: "drop-shadow(-5px -5px 6px #ffffff) drop-shadow(6px 6px 7px rgba(13, 39, 80, 0.22))"
@@ -866,6 +895,7 @@ Neumorphic Ocean:
       nm-knob-ring: "rgba(0, 0, 0, 0.45)"
       nm-btn-bg: "linear-gradient(145deg, rgba(255, 255, 255, 0.04) 0%, #2a2d33 60%, #212429 100%), #2a2d33"
       nm-btn: "0 0 0 2px #2a2d33, 0 0 0 3px rgba(0, 0, 0, 0.45), -5px -5px 10px #383c44, 6px 6px 12px rgba(23, 25, 29, 0.75), inset 1px 1px 2px rgba(255, 255, 255, 0.08), inset -2px -2px 4px rgba(0, 0, 0, 0.3)"
+      nm-pressed-accent: "linear-gradient(180deg, rgba(23, 25, 29, 0.55) 0%, rgba(23, 25, 29, 0.08) 18%, rgba(23, 25, 29, 0) 40%), linear-gradient(90deg, rgba(23, 25, 29, 0.5) 0%, rgba(23, 25, 29, 0.06) 16%, rgba(23, 25, 29, 0) 36%, rgba(255, 255, 255, 0) 84%, rgba(255, 255, 255, 0.12) 100%), #5db4ee"
       nm-knob-hi: "rgba(255, 255, 255, 0.1)"
       nm-knob-edge: "#212429"
       nm-knob-filter: "drop-shadow(-5px -5px 6px #383c44) drop-shadow(6px 6px 7px rgba(23, 25, 29, 0.9))"
@@ -1023,6 +1053,14 @@ Neumorphic Amber:
     ha-tile-icon { border-radius: 50%; }
     ha-tile-icon[interactive] { --tile-icon-size: 30px; background: var(--nm-btn-bg); box-shadow: var(--nm-btn); --tile-icon-opacity: 0; }
     ha-card.active ha-tile-icon[interactive] { background: var(--nm-bg); box-shadow: var(--nm-inset-sm); }
+    /* Carte Alarmo : segment actif enfoncé dans un rail creux, clavier en boutons ronds */
+    alarmo-card { --selected-color: var(--nm-pressed-accent); }
+    alarmo-actions-bar { border-radius: 16px; box-shadow: var(--nm-inset-sm); }
+    alarmo-button.numberKey, alarmo-button.clear {
+      --alarmo-button-border-radius: 50%; --alarmo-button-border-color: transparent;
+      --alarmo-button-background-color: var(--nm-btn-bg); --alarmo-button-color: var(--primary-text-color);
+      border-radius: 50%; box-shadow: var(--nm-btn); text-shadow: var(--nm-engrave-text);
+    }
     ha-state-control-climate-temperature { position: relative; isolation: isolate; }
     ha-state-control-climate-temperature::before {
       content: ""; position: absolute; inset: 13%; border-radius: 50%;
@@ -1057,6 +1095,7 @@ Neumorphic Amber:
       nm-knob-ring: "rgba(13, 39, 80, 0.07)"
       nm-btn-bg: "linear-gradient(145deg, #f7f9fb 0%, #f3f5f8 100%)"
       nm-btn: "0 0 0 2px #edf1f4, 0 0 0 3px rgba(13, 39, 80, 0.07), -5px -5px 10px #ffffff, 5px 5px 10px rgba(13, 39, 80, 0.15), inset 1px 1px 1px rgba(255, 255, 255, 0.9), inset -1px -1px 2px rgba(13, 39, 80, 0.03)"
+      nm-pressed-accent: "linear-gradient(180deg, rgba(13, 39, 80, 0.3) 0%, rgba(13, 39, 80, 0.08) 18%, rgba(13, 39, 80, 0) 40%), linear-gradient(90deg, rgba(13, 39, 80, 0.26) 0%, rgba(13, 39, 80, 0.06) 16%, rgba(13, 39, 80, 0) 36%, rgba(255, 255, 255, 0) 84%, rgba(255, 255, 255, 0.28) 100%), #d98b17"
       nm-knob-hi: "#fafbfd"
       nm-knob-edge: "#e1e6ec"
       nm-knob-filter: "drop-shadow(-5px -5px 6px #ffffff) drop-shadow(6px 6px 7px rgba(13, 39, 80, 0.22))"
@@ -1196,6 +1235,7 @@ Neumorphic Amber:
       nm-knob-ring: "rgba(0, 0, 0, 0.45)"
       nm-btn-bg: "linear-gradient(145deg, rgba(255, 255, 255, 0.04) 0%, #2a2d33 60%, #212429 100%), #2a2d33"
       nm-btn: "0 0 0 2px #2a2d33, 0 0 0 3px rgba(0, 0, 0, 0.45), -5px -5px 10px #383c44, 6px 6px 12px rgba(23, 25, 29, 0.75), inset 1px 1px 2px rgba(255, 255, 255, 0.08), inset -2px -2px 4px rgba(0, 0, 0, 0.3)"
+      nm-pressed-accent: "linear-gradient(180deg, rgba(23, 25, 29, 0.55) 0%, rgba(23, 25, 29, 0.08) 18%, rgba(23, 25, 29, 0) 40%), linear-gradient(90deg, rgba(23, 25, 29, 0.5) 0%, rgba(23, 25, 29, 0.06) 16%, rgba(23, 25, 29, 0) 36%, rgba(255, 255, 255, 0) 84%, rgba(255, 255, 255, 0.12) 100%), #f2b44f"
       nm-knob-hi: "rgba(255, 255, 255, 0.1)"
       nm-knob-edge: "#212429"
       nm-knob-filter: "drop-shadow(-5px -5px 6px #383c44) drop-shadow(6px 6px 7px rgba(23, 25, 29, 0.9))"
@@ -1353,6 +1393,14 @@ Neumorphic Rose:
     ha-tile-icon { border-radius: 50%; }
     ha-tile-icon[interactive] { --tile-icon-size: 30px; background: var(--nm-btn-bg); box-shadow: var(--nm-btn); --tile-icon-opacity: 0; }
     ha-card.active ha-tile-icon[interactive] { background: var(--nm-bg); box-shadow: var(--nm-inset-sm); }
+    /* Carte Alarmo : segment actif enfoncé dans un rail creux, clavier en boutons ronds */
+    alarmo-card { --selected-color: var(--nm-pressed-accent); }
+    alarmo-actions-bar { border-radius: 16px; box-shadow: var(--nm-inset-sm); }
+    alarmo-button.numberKey, alarmo-button.clear {
+      --alarmo-button-border-radius: 50%; --alarmo-button-border-color: transparent;
+      --alarmo-button-background-color: var(--nm-btn-bg); --alarmo-button-color: var(--primary-text-color);
+      border-radius: 50%; box-shadow: var(--nm-btn); text-shadow: var(--nm-engrave-text);
+    }
     ha-state-control-climate-temperature { position: relative; isolation: isolate; }
     ha-state-control-climate-temperature::before {
       content: ""; position: absolute; inset: 13%; border-radius: 50%;
@@ -1387,6 +1435,7 @@ Neumorphic Rose:
       nm-knob-ring: "rgba(13, 39, 80, 0.07)"
       nm-btn-bg: "linear-gradient(145deg, #f7f9fb 0%, #f3f5f8 100%)"
       nm-btn: "0 0 0 2px #edf1f4, 0 0 0 3px rgba(13, 39, 80, 0.07), -5px -5px 10px #ffffff, 5px 5px 10px rgba(13, 39, 80, 0.15), inset 1px 1px 1px rgba(255, 255, 255, 0.9), inset -1px -1px 2px rgba(13, 39, 80, 0.03)"
+      nm-pressed-accent: "linear-gradient(180deg, rgba(13, 39, 80, 0.3) 0%, rgba(13, 39, 80, 0.08) 18%, rgba(13, 39, 80, 0) 40%), linear-gradient(90deg, rgba(13, 39, 80, 0.26) 0%, rgba(13, 39, 80, 0.06) 16%, rgba(13, 39, 80, 0) 36%, rgba(255, 255, 255, 0) 84%, rgba(255, 255, 255, 0.28) 100%), #d25283"
       nm-knob-hi: "#fafbfd"
       nm-knob-edge: "#e1e6ec"
       nm-knob-filter: "drop-shadow(-5px -5px 6px #ffffff) drop-shadow(6px 6px 7px rgba(13, 39, 80, 0.22))"
@@ -1526,6 +1575,7 @@ Neumorphic Rose:
       nm-knob-ring: "rgba(0, 0, 0, 0.45)"
       nm-btn-bg: "linear-gradient(145deg, rgba(255, 255, 255, 0.04) 0%, #2a2d33 60%, #212429 100%), #2a2d33"
       nm-btn: "0 0 0 2px #2a2d33, 0 0 0 3px rgba(0, 0, 0, 0.45), -5px -5px 10px #383c44, 6px 6px 12px rgba(23, 25, 29, 0.75), inset 1px 1px 2px rgba(255, 255, 255, 0.08), inset -2px -2px 4px rgba(0, 0, 0, 0.3)"
+      nm-pressed-accent: "linear-gradient(180deg, rgba(23, 25, 29, 0.55) 0%, rgba(23, 25, 29, 0.08) 18%, rgba(23, 25, 29, 0) 40%), linear-gradient(90deg, rgba(23, 25, 29, 0.5) 0%, rgba(23, 25, 29, 0.06) 16%, rgba(23, 25, 29, 0) 36%, rgba(255, 255, 255, 0) 84%, rgba(255, 255, 255, 0.12) 100%), #f080a8"
       nm-knob-hi: "rgba(255, 255, 255, 0.1)"
       nm-knob-edge: "#212429"
       nm-knob-filter: "drop-shadow(-5px -5px 6px #383c44) drop-shadow(6px 6px 7px rgba(23, 25, 29, 0.9))"
