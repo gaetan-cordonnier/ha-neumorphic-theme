@@ -64,10 +64,10 @@ CARD_MOD = {
     # En-tête du tableau de bord : onglets en pastilles, onglet actif en relief + halo
     "card-mod-root": """\
 ha-tab-group { --indicator-color: transparent; --track-color: transparent; }
-ha-tab-group-tab { margin: 0 2px; }
+ha-tab-group-tab { margin: 0 2px; display: inline-flex; align-items: center; }
 ha-tab-group-tab::part(base) {
-  border-radius: 999px; padding: 5px 16px;
-  transition: box-shadow .2s ease, background .2s ease;
+  border-radius: var(--nm-radius-sm); padding: 0 16px !important; height: 36px; min-width: 40px;
+  justify-content: center; transition: box-shadow .2s ease, background .2s ease;
 }
 ha-tab-group-tab[active]::part(base) {
   background: var(--nm-bg);
@@ -116,7 +116,7 @@ ha-state-control-climate-temperature { --ha-outlined-icon-button-outline-color: 
     # Barre latérale : entrée sélectionnée en pastille en relief + halo
     "card-mod-sidebar": """\
 ha-list-item-button.selected {
-  border-radius: 999px;
+  border-radius: var(--nm-radius-sm);
   box-shadow: var(--nm-inset-sm);
 }
 """,

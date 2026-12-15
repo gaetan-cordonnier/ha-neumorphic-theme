@@ -15,10 +15,10 @@ Neumorphic:
   card-mod-theme: "Neumorphic"
   card-mod-root: |
     ha-tab-group { --indicator-color: transparent; --track-color: transparent; }
-    ha-tab-group-tab { margin: 0 2px; }
+    ha-tab-group-tab { margin: 0 2px; display: inline-flex; align-items: center; }
     ha-tab-group-tab::part(base) {
-      border-radius: 999px; padding: 5px 16px;
-      transition: box-shadow .2s ease, background .2s ease;
+      border-radius: var(--nm-radius-sm); padding: 0 16px !important; height: 36px; min-width: 40px;
+      justify-content: center; transition: box-shadow .2s ease, background .2s ease;
     }
     ha-tab-group-tab[active]::part(base) {
       background: var(--nm-bg);
@@ -63,7 +63,7 @@ Neumorphic:
     ha-state-control-climate-temperature { --ha-outlined-icon-button-outline-color: transparent; --ha-icon-button-border: none; }
   card-mod-sidebar: |
     ha-list-item-button.selected {
-      border-radius: 999px;
+      border-radius: var(--nm-radius-sm);
       box-shadow: var(--nm-inset-sm);
     }
   modes:
@@ -362,10 +362,10 @@ Neumorphic Indigo:
   card-mod-theme: "Neumorphic Indigo"
   card-mod-root: |
     ha-tab-group { --indicator-color: transparent; --track-color: transparent; }
-    ha-tab-group-tab { margin: 0 2px; }
+    ha-tab-group-tab { margin: 0 2px; display: inline-flex; align-items: center; }
     ha-tab-group-tab::part(base) {
-      border-radius: 999px; padding: 5px 16px;
-      transition: box-shadow .2s ease, background .2s ease;
+      border-radius: var(--nm-radius-sm); padding: 0 16px !important; height: 36px; min-width: 40px;
+      justify-content: center; transition: box-shadow .2s ease, background .2s ease;
     }
     ha-tab-group-tab[active]::part(base) {
       background: var(--nm-bg);
@@ -410,7 +410,7 @@ Neumorphic Indigo:
     ha-state-control-climate-temperature { --ha-outlined-icon-button-outline-color: transparent; --ha-icon-button-border: none; }
   card-mod-sidebar: |
     ha-list-item-button.selected {
-      border-radius: 999px;
+      border-radius: var(--nm-radius-sm);
       box-shadow: var(--nm-inset-sm);
     }
   modes:
@@ -709,10 +709,10 @@ Neumorphic Ocean:
   card-mod-theme: "Neumorphic Ocean"
   card-mod-root: |
     ha-tab-group { --indicator-color: transparent; --track-color: transparent; }
-    ha-tab-group-tab { margin: 0 2px; }
+    ha-tab-group-tab { margin: 0 2px; display: inline-flex; align-items: center; }
     ha-tab-group-tab::part(base) {
-      border-radius: 999px; padding: 5px 16px;
-      transition: box-shadow .2s ease, background .2s ease;
+      border-radius: var(--nm-radius-sm); padding: 0 16px !important; height: 36px; min-width: 40px;
+      justify-content: center; transition: box-shadow .2s ease, background .2s ease;
     }
     ha-tab-group-tab[active]::part(base) {
       background: var(--nm-bg);
@@ -757,7 +757,7 @@ Neumorphic Ocean:
     ha-state-control-climate-temperature { --ha-outlined-icon-button-outline-color: transparent; --ha-icon-button-border: none; }
   card-mod-sidebar: |
     ha-list-item-button.selected {
-      border-radius: 999px;
+      border-radius: var(--nm-radius-sm);
       box-shadow: var(--nm-inset-sm);
     }
   modes:
@@ -1056,10 +1056,10 @@ Neumorphic Amber:
   card-mod-theme: "Neumorphic Amber"
   card-mod-root: |
     ha-tab-group { --indicator-color: transparent; --track-color: transparent; }
-    ha-tab-group-tab { margin: 0 2px; }
+    ha-tab-group-tab { margin: 0 2px; display: inline-flex; align-items: center; }
     ha-tab-group-tab::part(base) {
-      border-radius: 999px; padding: 5px 16px;
-      transition: box-shadow .2s ease, background .2s ease;
+      border-radius: var(--nm-radius-sm); padding: 0 16px !important; height: 36px; min-width: 40px;
+      justify-content: center; transition: box-shadow .2s ease, background .2s ease;
     }
     ha-tab-group-tab[active]::part(base) {
       background: var(--nm-bg);
@@ -1104,7 +1104,7 @@ Neumorphic Amber:
     ha-state-control-climate-temperature { --ha-outlined-icon-button-outline-color: transparent; --ha-icon-button-border: none; }
   card-mod-sidebar: |
     ha-list-item-button.selected {
-      border-radius: 999px;
+      border-radius: var(--nm-radius-sm);
       box-shadow: var(--nm-inset-sm);
     }
   modes:
@@ -1403,10 +1403,10 @@ Neumorphic Rose:
   card-mod-theme: "Neumorphic Rose"
   card-mod-root: |
     ha-tab-group { --indicator-color: transparent; --track-color: transparent; }
-    ha-tab-group-tab { margin: 0 2px; }
+    ha-tab-group-tab { margin: 0 2px; display: inline-flex; align-items: center; }
     ha-tab-group-tab::part(base) {
-      border-radius: 999px; padding: 5px 16px;
-      transition: box-shadow .2s ease, background .2s ease;
+      border-radius: var(--nm-radius-sm); padding: 0 16px !important; height: 36px; min-width: 40px;
+      justify-content: center; transition: box-shadow .2s ease, background .2s ease;
     }
     ha-tab-group-tab[active]::part(base) {
       background: var(--nm-bg);
@@ -1451,7 +1451,7 @@ Neumorphic Rose:
     ha-state-control-climate-temperature { --ha-outlined-icon-button-outline-color: transparent; --ha-icon-button-border: none; }
   card-mod-sidebar: |
     ha-list-item-button.selected {
-      border-radius: 999px;
+      border-radius: var(--nm-radius-sm);
       box-shadow: var(--nm-inset-sm);
     }
   modes:
