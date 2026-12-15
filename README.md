@@ -17,9 +17,9 @@ Design references are kept in [docs/inspiration](docs/inspiration).
 
 | Theme | Accent |
 |---|---|
-| Neumorphic | Indigo (default) |
+| Neumorphic | Mint (default) |
+| Neumorphic Indigo | Indigo |
 | Neumorphic Ocean | Blue |
-| Neumorphic Emerald | Green |
 | Neumorphic Amber | Amber |
 | Neumorphic Rose | Rose |
 
@@ -44,9 +44,15 @@ setting (Profile → Theme → Light / Dark / Auto).
 3. Call the `frontend.reload_themes` action.
 4. Profile → Theme → choose **Neumorphic**.
 
+## Optional: card-mod layer
+
+The theme is complete without any extra dependency. If [card-mod](https://github.com/thomasloven/lovelace-card-mod)
+is installed, the theme also styles the dashboard tabs as raised pills, the selected sidebar entry,
+and adds an accent glow on active tile icons.
+
 ## Custom cards
 
-The theme exposes `--nm-*` tokens (raised / inset shadows, radius, accent) that you can use in
+The theme exposes `--nm-*` tokens (raised / inset shadows, glow, radius, accent) that you can use in
 button-card templates or card-mod. See [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
 
 ## Development

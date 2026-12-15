@@ -12,7 +12,7 @@ checked visually on a live instance.
 | Alarm control panel (Alarmo, manual…) | Themed | `state-alarm_control_panel-*` colors |
 | Mushroom | Themed | Chips, icons and controls use `--mush-*` variables |
 | button-card | Themed | Inherits `ha-card` variables; use `var(--nm-raised)` / `var(--nm-inset)` in custom templates |
-| card-mod | Supported | Tokens `--nm-*` are usable in any `card_mod` style |
+| card-mod | Supported | Enables pill tabs, sidebar pill and active glow; tokens `--nm-*` are usable in any `card_mod` style |
 | kiosk-mode, browser_mod | Not affected | No styling of their own |
 | alarmo-card, weather-radar-card, horizon-card, camera-gallery-card, charger-card, waze-travel-time | To verify | Use `ha-card` and theme colors; inner widgets may need card-mod tweaks |
 | thermostat-dark-card | Partial | Designed for dark backgrounds; fine in dark mode, check in light mode |
@@ -20,7 +20,7 @@ checked visually on a live instance.
 ## Tokens for custom cards
 
 `--nm-bg`, `--nm-shadow-dark`, `--nm-shadow-light`, `--nm-accent`,
-`--nm-raised`, `--nm-raised-sm`, `--nm-inset`, `--nm-inset-sm`, `--nm-radius`, `--nm-radius-sm`.
+`--nm-raised`, `--nm-raised-sm`, `--nm-inset`, `--nm-inset-sm`, `--nm-glow`, `--nm-accent-soft`, `--nm-radius`, `--nm-radius-sm`.
 
 Example (card-mod):
 

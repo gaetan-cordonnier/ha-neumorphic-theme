@@ -16,44 +16,77 @@ OUT = Path(__file__).resolve().parent.parent / "themes" / "neumorphic.yaml"
 
 # Accents : (clair, sombre, texte sur accent clair, texte sur accent sombre)
 ACCENTS = {
-    "Neumorphic": ("#6c74d6", "#8f97f2", "#ffffff", "#1d2030"),
+    "Neumorphic": ("#4cbf9d", "#6fdcbc", "#0f3a2d", "#0d2a21"),  # Mint (défaut)
+    "Neumorphic Indigo": ("#6c74d6", "#8f97f2", "#ffffff", "#1d2030"),
     "Neumorphic Ocean": ("#2f8fd1", "#5db4ee", "#ffffff", "#12212e"),
-    "Neumorphic Emerald": ("#239b80", "#4cc9aa", "#ffffff", "#10241f"),
     "Neumorphic Amber": ("#d98b17", "#f2b44f", "#ffffff", "#2a1e08"),
     "Neumorphic Rose": ("#d25283", "#f080a8", "#ffffff", "#2d1520"),
 }
 
 SURFACES = {
     "light": {
-        "bg": "#e4e9f1",
-        "shadow_dark": "#b6bfcf",
+        "bg": "#eff1f4",
+        "shadow_dark": "#bfc4cc",
         "shadow_light": "#ffffff",
-        "text": "#434f69",
-        "text2": "#78849c",
-        "disabled": "#a8b2c4",
-        "divider": "rgba(110, 125, 155, 0.18)",
-        "track": "#d3dae6",
-        "scrim": "rgba(228, 233, 241, 0.75)",
-        "warning": "#e0952b",
-        "error": "#d9534f",
-        "success": "#2fa36f",
-        "info": "#3f8fd9",
+        "text": "#3b4150",
+        "text2": "#7a808c",
+        "disabled": "#aab0ba",
+        "divider": "rgba(110, 118, 135, 0.16)",
+        "track": "#e2e5ea",
+        "scrim": "rgba(239, 241, 244, 0.75)",
+        "warning": "#e6b93f",
+        "error": "#e57b7b",
+        "success": "#43b894",
+        "info": "#6aaedf",
     },
     "dark": {
-        "bg": "#2b303b",
-        "shadow_dark": "#1c1f26",
-        "shadow_light": "#3a4150",
-        "text": "#e3e8f2",
-        "text2": "#9aa5ba",
-        "disabled": "#5f6a80",
-        "divider": "rgba(180, 195, 225, 0.14)",
-        "track": "#232730",
-        "scrim": "rgba(43, 48, 59, 0.75)",
-        "warning": "#f2b44f",
-        "error": "#f07571",
-        "success": "#4cc98f",
-        "info": "#6bb1f2",
+        "bg": "#2a2d33",
+        "shadow_dark": "#17191d",
+        "shadow_light": "#383c44",
+        "text": "#e6e8ec",
+        "text2": "#a0a5af",
+        "disabled": "#62676f",
+        "divider": "rgba(200, 205, 215, 0.12)",
+        "track": "#212429",
+        "scrim": "rgba(42, 45, 51, 0.75)",
+        "warning": "#f2cf6b",
+        "error": "#f29393",
+        "success": "#6fdcbc",
+        "info": "#7db9e6",
     },
+}
+
+
+# --------------------------------------------------------------------------- #
+# Couche card-mod (optionnelle) — ignorée si card-mod n'est pas installé
+# --------------------------------------------------------------------------- #
+CARD_MOD = {
+    # En-tête du tableau de bord : onglets en pastilles, onglet actif en relief + halo
+    "card-mod-root": """\
+ha-tab-group { --indicator-color: transparent; --track-color: transparent; }
+ha-tab-group-tab { margin: 0 2px; }
+ha-tab-group-tab::part(base) {
+  border-radius: 999px; padding: 5px 16px;
+  transition: box-shadow .2s ease, background .2s ease;
+}
+ha-tab-group-tab[active]::part(base) {
+  background: var(--nm-bg);
+  box-shadow: var(--nm-raised-sm), var(--nm-glow);
+  color: var(--primary-color);
+}
+""",
+    # Cartes : icône de tuile active avec halo d'accent
+    "card-mod-card": """\
+ha-card { transition: box-shadow .25s ease; }
+ha-card.active ha-tile-icon { border-radius: 50%; box-shadow: var(--nm-glow); }
+""",
+    # Barre latérale : entrée sélectionnée en pastille en relief + halo
+    "card-mod-sidebar": """\
+ha-list-item-button.selected {
+  border-radius: 999px;
+  box-shadow: var(--nm-raised-sm), var(--nm-glow);
+}
+""",
 }
 
 
@@ -96,13 +129,19 @@ def mode_vars(mode, accent):
     v["nm-shadow-dark"] = sd
     v["nm-shadow-light"] = sl
     v["nm-accent"] = acc
-    # Éclairage peu incliné : reflet haut/gauche marqué, ombre bas/droite courte et atténuée
-    # (évite l'effet « bouton plastique » sur les bords bas et droit des tuiles).
+    # Éclairage peu incliné : reflet haut/gauche marqué, ombre bas/droite courte et atténuée.
+    # Un biseau interne (reflet + ombrage de 1 px) donne l'aspect « argile » des tuiles.
     sd_soft = rgba(sd, 0.7)
-    v["nm-raised"] = f"-6px -6px 12px {sl}, 4px 4px 10px {sd_soft}"
-    v["nm-raised-sm"] = f"-4px -4px 8px {sl}, 3px 3px 7px {sd_soft}"
+    if mode == "light":
+        bevel = f"inset 1px 1px 2px {rgba('#ffffff', 0.95)}, inset -1px -1px 2px {rgba(sd, 0.35)}"
+    else:
+        bevel = f"inset 1px 1px 2px {rgba('#ffffff', 0.07)}, inset -1px -1px 2px {rgba('#000000', 0.35)}"
+    v["nm-raised"] = f"-6px -6px 12px {sl}, 4px 4px 10px {sd_soft}, {bevel}"
+    v["nm-raised-sm"] = f"-4px -4px 8px {sl}, 3px 3px 7px {sd_soft}, {bevel}"
     v["nm-inset"] = f"inset 5px 5px 10px {sd_soft}, inset -5px -5px 10px {sl}"
     v["nm-inset-sm"] = f"inset 3px 3px 6px {sd_soft}, inset -3px -3px 6px {sl}"
+    v["nm-glow"] = f"0 0 14px {rgba(acc, 0.6)}"
+    v["nm-accent-soft"] = rgba(acc, 0.22)
 
     # Couleurs de base
     v["primary-color"] = acc
@@ -249,6 +288,10 @@ def render():
         lines.append(f"{name}:")
         for k, val in common_vars().items():
             lines.append(f"  {k}: {q(val)}")
+        lines.append(f"  card-mod-theme: {q(name)}")
+        for k, css_text in CARD_MOD.items():
+            lines.append(f"  {k}: |")
+            lines.extend(f"    {ln}" if ln else "" for ln in css_text.rstrip("\n").split("\n"))
         lines.append("  modes:")
         for mode in ("light", "dark"):
             lines.append(f"    {mode}:")
