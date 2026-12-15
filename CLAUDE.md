@@ -4,6 +4,8 @@ Thème Home Assistant Neumorphic (clair + sombre, 5 accents, menthe par défaut)
 Dépôt : https://github.com/gaetan-cordonnier/ha-neumorphic-theme
 Dépôt voisin consommateur des tokens : `../ha-neumorphic-cards` (cartes Lovelace, `dist/neumorphic-cards.js`).
 
+Au démarrage d'une session, lire aussi `docs/passation.md` (contexte, décisions, points ouverts).
+
 ## Règle centrale
 
 `themes/neumorphic.yaml` est GÉNÉRÉ. La source unique est `scripts/build_themes.py`. Les hooks du projet bloquent l'édition directe du YAML et le régénèrent après chaque modification du script.
