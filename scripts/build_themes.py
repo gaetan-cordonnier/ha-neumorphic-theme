@@ -172,11 +172,11 @@ def mode_vars(mode, accent):
     v["nm-engrave-icon"] = eng_icon
     v["nm-knob-well"] = f"inset 8px 8px 16px {well_dark}, inset -8px -8px 16px {well_light}"
     # Liseré gris très fin : le vide entre le bouton plein et son alésage
-    ring = rgba(sd, 0.13) if mode == "light" else rgba("#000000", 0.45)
+    ring = rgba(sd, 0.07) if mode == "light" else rgba("#000000", 0.45)
     v["nm-knob-ring"] = ring
     if mode == "light":
-        v["nm-btn-bg"] = "linear-gradient(145deg, #fbfcfd 0%, #f4f6f9 60%, #eef1f5 100%)"
-        v["nm-btn"] = f"0 0 0 2px {s['bg']}, 0 0 0 3px {ring}, -5px -5px 10px {sl}, 5px 5px 10px {dk}, inset 1px 1px 1px {rgba('#ffffff', 0.9)}, inset -1px -1px 2px {rgba(sd, 0.04)}"
+        v["nm-btn-bg"] = "linear-gradient(145deg, #f7f9fb 0%, #f3f5f8 100%)"
+        v["nm-btn"] = f"0 0 0 2px {s['bg']}, 0 0 0 3px {ring}, -5px -5px 10px {sl}, 5px 5px 10px {rgba(sd, 0.15)}, inset 1px 1px 1px {rgba('#ffffff', 0.9)}, inset -1px -1px 2px {rgba(sd, 0.03)}"
     else:
         v["nm-btn-bg"] = f"linear-gradient(145deg, {rgba('#ffffff', 0.04)} 0%, {s['bg']} 60%, {s['track']} 100%), {s['bg']}"
         v["nm-btn"] = f"0 0 0 2px {s['bg']}, 0 0 0 3px {ring}, -5px -5px 10px {sl}, 6px 6px 12px {dk}, inset 1px 1px 2px {rgba('#ffffff', 0.08)}, inset -2px -2px 4px {rgba('#000000', 0.3)}"
