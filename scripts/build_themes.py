@@ -86,10 +86,13 @@ ha-state-control-climate-temperature::before {
   box-shadow: var(--nm-knob-well); z-index: -1; pointer-events: none;
 }
 ha-state-control-climate-temperature::after {
-  content: ""; position: absolute; inset: 17%; border-radius: 50%;
-  background: var(--nm-knob-disc-bg); box-shadow: var(--nm-knob-disc);
-  z-index: -1; pointer-events: none;
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 33% 33% at 50% 50%, var(--nm-knob-hi) 0, var(--nm-bg) 65%, var(--nm-knob-edge) 98%, transparent 100%),
+    radial-gradient(ellipse 7.14% 7.14% at 39.3% 87.5%, var(--nm-knob-hi) 0, var(--nm-bg) 65%, var(--nm-knob-edge) 98%, transparent 100%),
+    radial-gradient(ellipse 7.14% 7.14% at 60.7% 87.5%, var(--nm-knob-hi) 0, var(--nm-bg) 65%, var(--nm-knob-edge) 98%, transparent 100%);
+  filter: var(--nm-knob-filter);
 }
+ha-state-control-climate-temperature { --ha-outlined-icon-button-outline-color: transparent; --ha-icon-button-border: none; }
 """,
     # Barre latérale : entrée sélectionnée en pastille en relief + halo
     "card-mod-sidebar": """\
@@ -166,6 +169,9 @@ def mode_vars(mode, accent):
     v["nm-engrave-text"] = eng_text
     v["nm-engrave-icon"] = eng_icon
     v["nm-knob-well"] = f"inset 8px 8px 16px {well_dark}, inset -8px -8px 16px {well_light}"
+    v["nm-knob-hi"] = "#fafbfd" if mode == "light" else rgba("#ffffff", 0.10)
+    v["nm-knob-edge"] = "#e1e6ec" if mode == "light" else s["track"]
+    v["nm-knob-filter"] = (f"drop-shadow(-5px -5px 6px {sl}) drop-shadow(6px 6px 7px " + (rgba(sd, 0.22) if mode == "light" else rgba(sd, 0.9)) + ")")
     v["nm-knob-disc"] = f"-7px -7px 14px {sl}, 8px 8px 16px {rgba(sd, 0.22) if mode == 'light' else rgba(sd, 0.9)}, {disc_bevel}"
     v["nm-knob-disc-bg"] = disc
     # Glissières creuses (curseurs, interrupteurs) : la partie inactive est un rail en creux

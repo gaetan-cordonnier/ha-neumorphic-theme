@@ -35,10 +35,13 @@ Neumorphic:
       box-shadow: var(--nm-knob-well); z-index: -1; pointer-events: none;
     }
     ha-state-control-climate-temperature::after {
-      content: ""; position: absolute; inset: 17%; border-radius: 50%;
-      background: var(--nm-knob-disc-bg); box-shadow: var(--nm-knob-disc);
-      z-index: -1; pointer-events: none;
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: radial-gradient(ellipse 33% 33% at 50% 50%, var(--nm-knob-hi) 0, var(--nm-bg) 65%, var(--nm-knob-edge) 98%, transparent 100%),
+        radial-gradient(ellipse 7.14% 7.14% at 39.3% 87.5%, var(--nm-knob-hi) 0, var(--nm-bg) 65%, var(--nm-knob-edge) 98%, transparent 100%),
+        radial-gradient(ellipse 7.14% 7.14% at 60.7% 87.5%, var(--nm-knob-hi) 0, var(--nm-bg) 65%, var(--nm-knob-edge) 98%, transparent 100%);
+      filter: var(--nm-knob-filter);
     }
+    ha-state-control-climate-temperature { --ha-outlined-icon-button-outline-color: transparent; --ha-icon-button-border: none; }
   card-mod-sidebar: |
     ha-list-item-button.selected {
       border-radius: 999px;
@@ -57,6 +60,9 @@ Neumorphic:
       nm-engrave-text: "1px 1px 1px rgba(255, 255, 255, 0.95), -1px -1px 1px rgba(13, 39, 80, 0.12)"
       nm-engrave-icon: "drop-shadow(1px 1px 0 rgba(255, 255, 255, 0.95)) drop-shadow(-1px -1px 0 rgba(13, 39, 80, 0.16))"
       nm-knob-well: "inset 8px 8px 16px rgba(13, 39, 80, 0.2), inset -8px -8px 16px #ffffff"
+      nm-knob-hi: "#fafbfd"
+      nm-knob-edge: "#e1e6ec"
+      nm-knob-filter: "drop-shadow(-5px -5px 6px #ffffff) drop-shadow(6px 6px 7px rgba(13, 39, 80, 0.22))"
       nm-knob-disc: "-7px -7px 14px #ffffff, 8px 8px 16px rgba(13, 39, 80, 0.22), inset 1px 1px 2px #ffffff, inset -2px -2px 3px rgba(13, 39, 80, 0.08)"
       nm-knob-disc-bg: "radial-gradient(circle at 32% 26%, #ffffff 0%, var(--nm-bg) 62%, #e3e8ee 100%)"
       control-slider-background: "#e3e7ec"
@@ -190,6 +196,9 @@ Neumorphic:
       nm-engrave-text: "1px 1px 1px rgba(255, 255, 255, 0.06), -1px -1px 1px rgba(0, 0, 0, 0.45)"
       nm-engrave-icon: "drop-shadow(1px 1px 0 rgba(255, 255, 255, 0.07)) drop-shadow(-1px -1px 0 rgba(0, 0, 0, 0.5))"
       nm-knob-well: "inset 8px 8px 16px rgba(23, 25, 29, 0.9), inset -8px -8px 16px #383c44"
+      nm-knob-hi: "rgba(255, 255, 255, 0.1)"
+      nm-knob-edge: "#212429"
+      nm-knob-filter: "drop-shadow(-5px -5px 6px #383c44) drop-shadow(6px 6px 7px rgba(23, 25, 29, 0.9))"
       nm-knob-disc: "-7px -7px 14px #383c44, 8px 8px 16px rgba(23, 25, 29, 0.9), inset 1px 1px 2px rgba(255, 255, 255, 0.08), inset -2px -2px 3px rgba(0, 0, 0, 0.3)"
       nm-knob-disc-bg: "radial-gradient(circle at 32% 26%, #383c44 0%, var(--nm-bg) 62%, #212429 100%)"
       control-slider-background: "#212429"
@@ -346,10 +355,13 @@ Neumorphic Indigo:
       box-shadow: var(--nm-knob-well); z-index: -1; pointer-events: none;
     }
     ha-state-control-climate-temperature::after {
-      content: ""; position: absolute; inset: 17%; border-radius: 50%;
-      background: var(--nm-knob-disc-bg); box-shadow: var(--nm-knob-disc);
-      z-index: -1; pointer-events: none;
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: radial-gradient(ellipse 33% 33% at 50% 50%, var(--nm-knob-hi) 0, var(--nm-bg) 65%, var(--nm-knob-edge) 98%, transparent 100%),
+        radial-gradient(ellipse 7.14% 7.14% at 39.3% 87.5%, var(--nm-knob-hi) 0, var(--nm-bg) 65%, var(--nm-knob-edge) 98%, transparent 100%),
+        radial-gradient(ellipse 7.14% 7.14% at 60.7% 87.5%, var(--nm-knob-hi) 0, var(--nm-bg) 65%, var(--nm-knob-edge) 98%, transparent 100%);
+      filter: var(--nm-knob-filter);
     }
+    ha-state-control-climate-temperature { --ha-outlined-icon-button-outline-color: transparent; --ha-icon-button-border: none; }
   card-mod-sidebar: |
     ha-list-item-button.selected {
       border-radius: 999px;
@@ -368,6 +380,9 @@ Neumorphic Indigo:
       nm-engrave-text: "1px 1px 1px rgba(255, 255, 255, 0.95), -1px -1px 1px rgba(13, 39, 80, 0.12)"
       nm-engrave-icon: "drop-shadow(1px 1px 0 rgba(255, 255, 255, 0.95)) drop-shadow(-1px -1px 0 rgba(13, 39, 80, 0.16))"
       nm-knob-well: "inset 8px 8px 16px rgba(13, 39, 80, 0.2), inset -8px -8px 16px #ffffff"
+      nm-knob-hi: "#fafbfd"
+      nm-knob-edge: "#e1e6ec"
+      nm-knob-filter: "drop-shadow(-5px -5px 6px #ffffff) drop-shadow(6px 6px 7px rgba(13, 39, 80, 0.22))"
       nm-knob-disc: "-7px -7px 14px #ffffff, 8px 8px 16px rgba(13, 39, 80, 0.22), inset 1px 1px 2px #ffffff, inset -2px -2px 3px rgba(13, 39, 80, 0.08)"
       nm-knob-disc-bg: "radial-gradient(circle at 32% 26%, #ffffff 0%, var(--nm-bg) 62%, #e3e8ee 100%)"
       control-slider-background: "#e3e7ec"
@@ -501,6 +516,9 @@ Neumorphic Indigo:
       nm-engrave-text: "1px 1px 1px rgba(255, 255, 255, 0.06), -1px -1px 1px rgba(0, 0, 0, 0.45)"
       nm-engrave-icon: "drop-shadow(1px 1px 0 rgba(255, 255, 255, 0.07)) drop-shadow(-1px -1px 0 rgba(0, 0, 0, 0.5))"
       nm-knob-well: "inset 8px 8px 16px rgba(23, 25, 29, 0.9), inset -8px -8px 16px #383c44"
+      nm-knob-hi: "rgba(255, 255, 255, 0.1)"
+      nm-knob-edge: "#212429"
+      nm-knob-filter: "drop-shadow(-5px -5px 6px #383c44) drop-shadow(6px 6px 7px rgba(23, 25, 29, 0.9))"
       nm-knob-disc: "-7px -7px 14px #383c44, 8px 8px 16px rgba(23, 25, 29, 0.9), inset 1px 1px 2px rgba(255, 255, 255, 0.08), inset -2px -2px 3px rgba(0, 0, 0, 0.3)"
       nm-knob-disc-bg: "radial-gradient(circle at 32% 26%, #383c44 0%, var(--nm-bg) 62%, #212429 100%)"
       control-slider-background: "#212429"
@@ -657,10 +675,13 @@ Neumorphic Ocean:
       box-shadow: var(--nm-knob-well); z-index: -1; pointer-events: none;
     }
     ha-state-control-climate-temperature::after {
-      content: ""; position: absolute; inset: 17%; border-radius: 50%;
-      background: var(--nm-knob-disc-bg); box-shadow: var(--nm-knob-disc);
-      z-index: -1; pointer-events: none;
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: radial-gradient(ellipse 33% 33% at 50% 50%, var(--nm-knob-hi) 0, var(--nm-bg) 65%, var(--nm-knob-edge) 98%, transparent 100%),
+        radial-gradient(ellipse 7.14% 7.14% at 39.3% 87.5%, var(--nm-knob-hi) 0, var(--nm-bg) 65%, var(--nm-knob-edge) 98%, transparent 100%),
+        radial-gradient(ellipse 7.14% 7.14% at 60.7% 87.5%, var(--nm-knob-hi) 0, var(--nm-bg) 65%, var(--nm-knob-edge) 98%, transparent 100%);
+      filter: var(--nm-knob-filter);
     }
+    ha-state-control-climate-temperature { --ha-outlined-icon-button-outline-color: transparent; --ha-icon-button-border: none; }
   card-mod-sidebar: |
     ha-list-item-button.selected {
       border-radius: 999px;
@@ -679,6 +700,9 @@ Neumorphic Ocean:
       nm-engrave-text: "1px 1px 1px rgba(255, 255, 255, 0.95), -1px -1px 1px rgba(13, 39, 80, 0.12)"
       nm-engrave-icon: "drop-shadow(1px 1px 0 rgba(255, 255, 255, 0.95)) drop-shadow(-1px -1px 0 rgba(13, 39, 80, 0.16))"
       nm-knob-well: "inset 8px 8px 16px rgba(13, 39, 80, 0.2), inset -8px -8px 16px #ffffff"
+      nm-knob-hi: "#fafbfd"
+      nm-knob-edge: "#e1e6ec"
+      nm-knob-filter: "drop-shadow(-5px -5px 6px #ffffff) drop-shadow(6px 6px 7px rgba(13, 39, 80, 0.22))"
       nm-knob-disc: "-7px -7px 14px #ffffff, 8px 8px 16px rgba(13, 39, 80, 0.22), inset 1px 1px 2px #ffffff, inset -2px -2px 3px rgba(13, 39, 80, 0.08)"
       nm-knob-disc-bg: "radial-gradient(circle at 32% 26%, #ffffff 0%, var(--nm-bg) 62%, #e3e8ee 100%)"
       control-slider-background: "#e3e7ec"
@@ -812,6 +836,9 @@ Neumorphic Ocean:
       nm-engrave-text: "1px 1px 1px rgba(255, 255, 255, 0.06), -1px -1px 1px rgba(0, 0, 0, 0.45)"
       nm-engrave-icon: "drop-shadow(1px 1px 0 rgba(255, 255, 255, 0.07)) drop-shadow(-1px -1px 0 rgba(0, 0, 0, 0.5))"
       nm-knob-well: "inset 8px 8px 16px rgba(23, 25, 29, 0.9), inset -8px -8px 16px #383c44"
+      nm-knob-hi: "rgba(255, 255, 255, 0.1)"
+      nm-knob-edge: "#212429"
+      nm-knob-filter: "drop-shadow(-5px -5px 6px #383c44) drop-shadow(6px 6px 7px rgba(23, 25, 29, 0.9))"
       nm-knob-disc: "-7px -7px 14px #383c44, 8px 8px 16px rgba(23, 25, 29, 0.9), inset 1px 1px 2px rgba(255, 255, 255, 0.08), inset -2px -2px 3px rgba(0, 0, 0, 0.3)"
       nm-knob-disc-bg: "radial-gradient(circle at 32% 26%, #383c44 0%, var(--nm-bg) 62%, #212429 100%)"
       control-slider-background: "#212429"
@@ -968,10 +995,13 @@ Neumorphic Amber:
       box-shadow: var(--nm-knob-well); z-index: -1; pointer-events: none;
     }
     ha-state-control-climate-temperature::after {
-      content: ""; position: absolute; inset: 17%; border-radius: 50%;
-      background: var(--nm-knob-disc-bg); box-shadow: var(--nm-knob-disc);
-      z-index: -1; pointer-events: none;
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: radial-gradient(ellipse 33% 33% at 50% 50%, var(--nm-knob-hi) 0, var(--nm-bg) 65%, var(--nm-knob-edge) 98%, transparent 100%),
+        radial-gradient(ellipse 7.14% 7.14% at 39.3% 87.5%, var(--nm-knob-hi) 0, var(--nm-bg) 65%, var(--nm-knob-edge) 98%, transparent 100%),
+        radial-gradient(ellipse 7.14% 7.14% at 60.7% 87.5%, var(--nm-knob-hi) 0, var(--nm-bg) 65%, var(--nm-knob-edge) 98%, transparent 100%);
+      filter: var(--nm-knob-filter);
     }
+    ha-state-control-climate-temperature { --ha-outlined-icon-button-outline-color: transparent; --ha-icon-button-border: none; }
   card-mod-sidebar: |
     ha-list-item-button.selected {
       border-radius: 999px;
@@ -990,6 +1020,9 @@ Neumorphic Amber:
       nm-engrave-text: "1px 1px 1px rgba(255, 255, 255, 0.95), -1px -1px 1px rgba(13, 39, 80, 0.12)"
       nm-engrave-icon: "drop-shadow(1px 1px 0 rgba(255, 255, 255, 0.95)) drop-shadow(-1px -1px 0 rgba(13, 39, 80, 0.16))"
       nm-knob-well: "inset 8px 8px 16px rgba(13, 39, 80, 0.2), inset -8px -8px 16px #ffffff"
+      nm-knob-hi: "#fafbfd"
+      nm-knob-edge: "#e1e6ec"
+      nm-knob-filter: "drop-shadow(-5px -5px 6px #ffffff) drop-shadow(6px 6px 7px rgba(13, 39, 80, 0.22))"
       nm-knob-disc: "-7px -7px 14px #ffffff, 8px 8px 16px rgba(13, 39, 80, 0.22), inset 1px 1px 2px #ffffff, inset -2px -2px 3px rgba(13, 39, 80, 0.08)"
       nm-knob-disc-bg: "radial-gradient(circle at 32% 26%, #ffffff 0%, var(--nm-bg) 62%, #e3e8ee 100%)"
       control-slider-background: "#e3e7ec"
@@ -1123,6 +1156,9 @@ Neumorphic Amber:
       nm-engrave-text: "1px 1px 1px rgba(255, 255, 255, 0.06), -1px -1px 1px rgba(0, 0, 0, 0.45)"
       nm-engrave-icon: "drop-shadow(1px 1px 0 rgba(255, 255, 255, 0.07)) drop-shadow(-1px -1px 0 rgba(0, 0, 0, 0.5))"
       nm-knob-well: "inset 8px 8px 16px rgba(23, 25, 29, 0.9), inset -8px -8px 16px #383c44"
+      nm-knob-hi: "rgba(255, 255, 255, 0.1)"
+      nm-knob-edge: "#212429"
+      nm-knob-filter: "drop-shadow(-5px -5px 6px #383c44) drop-shadow(6px 6px 7px rgba(23, 25, 29, 0.9))"
       nm-knob-disc: "-7px -7px 14px #383c44, 8px 8px 16px rgba(23, 25, 29, 0.9), inset 1px 1px 2px rgba(255, 255, 255, 0.08), inset -2px -2px 3px rgba(0, 0, 0, 0.3)"
       nm-knob-disc-bg: "radial-gradient(circle at 32% 26%, #383c44 0%, var(--nm-bg) 62%, #212429 100%)"
       control-slider-background: "#212429"
@@ -1279,10 +1315,13 @@ Neumorphic Rose:
       box-shadow: var(--nm-knob-well); z-index: -1; pointer-events: none;
     }
     ha-state-control-climate-temperature::after {
-      content: ""; position: absolute; inset: 17%; border-radius: 50%;
-      background: var(--nm-knob-disc-bg); box-shadow: var(--nm-knob-disc);
-      z-index: -1; pointer-events: none;
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: radial-gradient(ellipse 33% 33% at 50% 50%, var(--nm-knob-hi) 0, var(--nm-bg) 65%, var(--nm-knob-edge) 98%, transparent 100%),
+        radial-gradient(ellipse 7.14% 7.14% at 39.3% 87.5%, var(--nm-knob-hi) 0, var(--nm-bg) 65%, var(--nm-knob-edge) 98%, transparent 100%),
+        radial-gradient(ellipse 7.14% 7.14% at 60.7% 87.5%, var(--nm-knob-hi) 0, var(--nm-bg) 65%, var(--nm-knob-edge) 98%, transparent 100%);
+      filter: var(--nm-knob-filter);
     }
+    ha-state-control-climate-temperature { --ha-outlined-icon-button-outline-color: transparent; --ha-icon-button-border: none; }
   card-mod-sidebar: |
     ha-list-item-button.selected {
       border-radius: 999px;
@@ -1301,6 +1340,9 @@ Neumorphic Rose:
       nm-engrave-text: "1px 1px 1px rgba(255, 255, 255, 0.95), -1px -1px 1px rgba(13, 39, 80, 0.12)"
       nm-engrave-icon: "drop-shadow(1px 1px 0 rgba(255, 255, 255, 0.95)) drop-shadow(-1px -1px 0 rgba(13, 39, 80, 0.16))"
       nm-knob-well: "inset 8px 8px 16px rgba(13, 39, 80, 0.2), inset -8px -8px 16px #ffffff"
+      nm-knob-hi: "#fafbfd"
+      nm-knob-edge: "#e1e6ec"
+      nm-knob-filter: "drop-shadow(-5px -5px 6px #ffffff) drop-shadow(6px 6px 7px rgba(13, 39, 80, 0.22))"
       nm-knob-disc: "-7px -7px 14px #ffffff, 8px 8px 16px rgba(13, 39, 80, 0.22), inset 1px 1px 2px #ffffff, inset -2px -2px 3px rgba(13, 39, 80, 0.08)"
       nm-knob-disc-bg: "radial-gradient(circle at 32% 26%, #ffffff 0%, var(--nm-bg) 62%, #e3e8ee 100%)"
       control-slider-background: "#e3e7ec"
@@ -1434,6 +1476,9 @@ Neumorphic Rose:
       nm-engrave-text: "1px 1px 1px rgba(255, 255, 255, 0.06), -1px -1px 1px rgba(0, 0, 0, 0.45)"
       nm-engrave-icon: "drop-shadow(1px 1px 0 rgba(255, 255, 255, 0.07)) drop-shadow(-1px -1px 0 rgba(0, 0, 0, 0.5))"
       nm-knob-well: "inset 8px 8px 16px rgba(23, 25, 29, 0.9), inset -8px -8px 16px #383c44"
+      nm-knob-hi: "rgba(255, 255, 255, 0.1)"
+      nm-knob-edge: "#212429"
+      nm-knob-filter: "drop-shadow(-5px -5px 6px #383c44) drop-shadow(6px 6px 7px rgba(23, 25, 29, 0.9))"
       nm-knob-disc: "-7px -7px 14px #383c44, 8px 8px 16px rgba(23, 25, 29, 0.9), inset 1px 1px 2px rgba(255, 255, 255, 0.08), inset -2px -2px 3px rgba(0, 0, 0, 0.3)"
       nm-knob-disc-bg: "radial-gradient(circle at 32% 26%, #383c44 0%, var(--nm-bg) 62%, #212429 100%)"
       control-slider-background: "#212429"
