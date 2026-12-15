@@ -90,8 +90,6 @@ ha-chart-base { filter: var(--nm-chart-filter); }
 ha-gauge { filter: var(--nm-gauge-filter); --primary-background-color: var(--nm-gauge-track); }
 .circle-container .circle { box-shadow: var(--nm-btn); background: var(--nm-btn-bg); }
 alarmo-actions-bar { text-shadow: none; }
-/* Piles verticales : les cartes internes perdent leur ombre, on la rend à l'ensemble */
-:host(hui-vertical-stack-card) { display: block; background: var(--nm-bg); border-radius: var(--nm-radius); box-shadow: var(--nm-raised); overflow: hidden; }
 /* Onglets du type « Aujourd'hui / Demain » : relief si cliquable, creux si sélectionné */
 div.t > label.la, div.t > label.ld { background: var(--nm-bg); cursor: pointer; transition: box-shadow .2s ease; }
 div.t > label.ld { box-shadow: var(--nm-raised-sm); }
