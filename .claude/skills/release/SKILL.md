@@ -4,7 +4,7 @@ description: Prépare une release HACS du thème (vérifications, tag semver, no
 disable-model-invocation: true
 ---
 
-1. `git status` doit être propre et la branche `main`.
+1. `git status` propre, travail sur `develop`, fonctionnalités confirmées testées et validées par l'utilisateur. Le merge `develop` vers `main` (`--ff-only` si possible) n'a lieu qu'après son accord explicite.
 2. `python3 scripts/build_themes.py --check` doit afficher OK.
 3. `python3 scripts/check_contrast.py` : résumer les échecs restants.
 4. Lire `git log` depuis le dernier tag (`git describe --tags --abbrev=0`, absent si première release) et rédiger les notes en français, groupées par `feat`, `fix`, `docs`.

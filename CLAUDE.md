@@ -8,6 +8,12 @@ Dépôt voisin consommateur des tokens : `../ha-neumorphic-cards` (cartes Lovela
 
 `themes/neumorphic.yaml` est GÉNÉRÉ. La source unique est `scripts/build_themes.py`. Les hooks du projet bloquent l'édition directe du YAML et le régénèrent après chaque modification du script.
 
+## Flux de travail
+
+- Les nouveaux développements se font sur la branche `develop` (créée depuis `main`). Ne pas coder directement sur `main`.
+- `main` ne reçoit une fonctionnalité qu'une fois testée et validée par l'utilisateur sur son instance Home Assistant. Merge de `develop` vers `main` seulement sur demande explicite. Le hook `guard_commit.py` demande confirmation pour tout commit ou push sur `main`.
+- Avant d'écrire le code d'une nouvelle fonctionnalité ou d'un changement visuel : produire un aperçu du rendu (skill `/preview`), le présenter à l'utilisateur et attendre sa validation. Aucun code de production avant ce feu vert. Si l'aperçu est refusé ou modifié, le refaire.
+
 ## Commandes
 
 ```bash
@@ -41,11 +47,12 @@ La CI (`.github/workflows/validate.yml`) exécute `--check` et vérifie que les 
 |---|---|
 | `hooks/guard_edit.py` | Bloque l'édition de `themes/neumorphic.yaml` |
 | `hooks/regen_theme.py` | Régénère le YAML après modification de `build_themes.py` |
-| `hooks/guard_commit.py` | Refuse `git commit` et `git push` si le YAML est périmé |
+| `hooks/guard_commit.py` | Refuse commit et push si le YAML est périmé ; demande confirmation sur `main` |
 | `agents/theme-reviewer` | Relecture : parité clair/sombre, contraste, impact sur les tokens |
 | `skills/add-accent` | Ajout d'une variante d'accent |
 | `skills/check-contrast` | Analyse et correction des contrastes |
-| `skills/release` | Release HACS (invocation manuelle uniquement) |
+| `skills/preview` | Aperçu visuel à valider avant tout code |
+| `skills/release` | Release HACS : merge `develop` vers `main` après validation (invocation manuelle uniquement) |
 
 ## État connu des contrastes
 
