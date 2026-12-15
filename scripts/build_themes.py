@@ -85,6 +85,13 @@ ha-tile-icon { border-radius: 50%; }
 ha-tile-icon[interactive] { --tile-icon-size: 30px; background: var(--nm-btn-bg); box-shadow: var(--nm-btn); --tile-icon-opacity: 0; }
 ha-card.active ha-tile-icon[interactive] { background: var(--nm-bg); box-shadow: var(--nm-inset-sm); }
 /* Carte Alarmo : segment actif enfoncé dans un rail creux, clavier en boutons ronds */
+alarmo-actions-bar { text-shadow: none; }
+/* Piles verticales : les cartes internes perdent leur ombre, on la rend à l'ensemble */
+:host(hui-vertical-stack-card) { display: block; background: var(--nm-bg); border-radius: var(--nm-radius); box-shadow: var(--nm-raised); overflow: hidden; }
+/* Onglets du type « Aujourd'hui / Demain » : relief si cliquable, creux si sélectionné */
+div.t > label.la, div.t > label.ld { background: var(--nm-bg); cursor: pointer; transition: box-shadow .2s ease; }
+div.t > label.ld { box-shadow: var(--nm-raised-sm); }
+div.t > label.la { box-shadow: var(--nm-inset-sm); }
 alarmo-card { --selected-color: var(--nm-pressed-accent); }
 alarmo-actions-bar { border-radius: 16px; box-shadow: var(--nm-inset-sm); }
 alarmo-button.numberKey, alarmo-button.clear {
