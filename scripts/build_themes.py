@@ -91,7 +91,7 @@ ha-gauge { filter: var(--nm-gauge-filter); --primary-background-color: var(--nm-
 .circle-container .circle { box-shadow: var(--nm-btn); background: var(--nm-btn-bg); }
 alarmo-actions-bar { text-shadow: none; }
 /* Les surbrillances de survol (listes repliables Alarmo, etc.) suivent les coins arrondis de la carte */
-:host(:has(alarmo-collapsible-group, mwc-list-item, ha-list-item)) { overflow: hidden; }
+ha-card:has(alarmo-collapsible-group, mwc-list-item, ha-list-item) { overflow: hidden; }
 /* Onglets du type « Aujourd'hui / Demain » : relief si cliquable, creux si sélectionné */
 div.t > label.la, div.t > label.ld { background: var(--nm-bg); cursor: pointer; transition: box-shadow .2s ease; }
 div.t > label.ld { box-shadow: var(--nm-raised-sm); }
