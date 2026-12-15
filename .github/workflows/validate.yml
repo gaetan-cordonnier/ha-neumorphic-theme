@@ -1,0 +1,23 @@
+name: Validate theme
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Generated theme is up to date
+        run: python3 scripts/build_themes.py --check
+      - name: YAML is valid and light/dark modes match
+        run: |
+          python3 - <<'PY'
+          import yaml
+          d = yaml.safe_load(open("themes/neumorphic.yaml"))
+          for name, t in d.items():
+              m = t["modes"]
+              assert set(m["light"]) == set(m["dark"]), name
+          print("ok", list(d))
+          PY
