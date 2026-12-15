@@ -211,10 +211,10 @@ def mode_vars(mode, accent):
     v["nm-gauge-track"] = "#dde3e9" if mode == "light" else s["track"]
     if mode == "light":
         v["nm-chart-filter"] = f"drop-shadow(1px 3px 2px {rgba(sd, 0.28)})"
-        v["nm-gauge-filter"] = f"drop-shadow(-1px -1px 1px {sl}) drop-shadow(2px 3px 3px {rgba(sd, 0.26)})"
+        v["nm-gauge-filter"] = f"drop-shadow(-1px -1px 0.5px {rgba(sd, 0.22)}) drop-shadow(1.5px 1.5px 0.5px {sl}) drop-shadow(0 0 2px {sl})"
     else:
         v["nm-chart-filter"] = "drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.5))"
-        v["nm-gauge-filter"] = f"drop-shadow(-2px -2px 2px {rgba('#ffffff', 0.06)}) drop-shadow(3px 3px 3px rgba(0, 0, 0, 0.5))"
+        v["nm-gauge-filter"] = f"drop-shadow(-1px -1px 0.5px rgba(0, 0, 0, 0.5)) drop-shadow(1.5px 1.5px 0.5px {rgba('#ffffff', 0.08)})"
     v["nm-knob-hi"] = "#fafbfd" if mode == "light" else rgba("#ffffff", 0.10)
     v["nm-knob-edge"] = "#e1e6ec" if mode == "light" else s["track"]
     v["nm-knob-filter"] = (f"drop-shadow(-5px -5px 6px {sl}) drop-shadow(6px 6px 7px " + (rgba(sd, 0.22) if mode == "light" else rgba(sd, 0.9)) + ")")

@@ -1,0 +1,50 @@
+# Exemple : histogramme « pilules » (rail creux + dégradé) avec apexcharts-card (HACS > Tableau de bord)
+# Remplacer l'entité par un capteur qui a un historique (ex. consommation journalière).
+type: custom:apexcharts-card
+header:
+  show: true
+  title: Consommation
+  show_states: false
+chart_type: line
+graph_span: 9d
+span:
+  end: day
+series:
+  - entity: sensor.votre_capteur
+    name: kWh
+    type: column
+    color: "#2f9f80"        # bas de la pilule
+    group_by:
+      func: max
+      duration: 1d
+yaxis:
+  - min: 0
+    decimals: 0
+apex_config:
+  chart:
+    type: bar
+    height: 340
+  stroke:
+    width: 0
+  plotOptions:
+    bar:
+      borderRadius: 20
+      borderRadiusApplication: around
+      columnWidth: 46%
+      colors:
+        backgroundBarColors: ["#e1e6ec"]   # rail
+        backgroundBarRadius: 20
+        backgroundBarOpacity: 1
+  fill:
+    type: gradient
+    gradient:
+      type: vertical
+      shade: light
+      gradientToColors: ["#7fe3c4"]        # haut de la pilule
+      stops: [0, 100]
+      opacityFrom: 1
+      opacityTo: 1
+  grid:
+    show: false
+  dataLabels:
+    enabled: false
