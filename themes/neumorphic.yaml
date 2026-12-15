@@ -36,7 +36,7 @@ Neumorphic:
     /* Carte Alarmo : segment actif enfoncé dans un rail creux, clavier en boutons ronds */
     /* Page Énergie : barres en relief, jauges bombées, pastilles de distribution en boutons */
     ha-chart-base { filter: var(--nm-chart-filter); }
-    ha-gauge { filter: var(--nm-gauge-filter); }
+    ha-gauge { filter: var(--nm-gauge-filter); --primary-background-color: var(--nm-gauge-track); }
     .circle-container .circle { box-shadow: var(--nm-btn); background: var(--nm-btn-bg); }
     alarmo-actions-bar { text-shadow: none; }
     /* Piles verticales : les cartes internes perdent leur ombre, on la rend à l'ensemble */
@@ -87,8 +87,9 @@ Neumorphic:
       nm-btn-bg: "linear-gradient(145deg, #f7f9fb 0%, #f3f5f8 100%)"
       nm-btn: "0 0 0 2px #edf1f4, 0 0 0 3px rgba(13, 39, 80, 0.07), -5px -5px 10px #ffffff, 5px 5px 10px rgba(13, 39, 80, 0.15), inset 1px 1px 1px rgba(255, 255, 255, 0.9), inset -1px -1px 2px rgba(13, 39, 80, 0.03)"
       nm-pressed-accent: "linear-gradient(180deg, rgba(13, 39, 80, 0.3) 0%, rgba(13, 39, 80, 0.08) 18%, rgba(13, 39, 80, 0) 40%), linear-gradient(90deg, rgba(13, 39, 80, 0.26) 0%, rgba(13, 39, 80, 0.06) 16%, rgba(13, 39, 80, 0) 36%, rgba(255, 255, 255, 0) 84%, rgba(255, 255, 255, 0.28) 100%), #4cbf9d"
-      nm-chart-filter: "drop-shadow(1px 2px 2px rgba(13, 39, 80, 0.26))"
-      nm-gauge-filter: "drop-shadow(-2px -2px 2px #ffffff) drop-shadow(3px 3px 3px rgba(13, 39, 80, 0.24))"
+      nm-gauge-track: "#dde3e9"
+      nm-chart-filter: "drop-shadow(1px 3px 2px rgba(13, 39, 80, 0.28))"
+      nm-gauge-filter: "drop-shadow(-1px -1px 1px #ffffff) drop-shadow(2px 3px 3px rgba(13, 39, 80, 0.26))"
       nm-knob-hi: "#fafbfd"
       nm-knob-edge: "#e1e6ec"
       nm-knob-filter: "drop-shadow(-5px -5px 6px #ffffff) drop-shadow(6px 6px 7px rgba(13, 39, 80, 0.22))"
@@ -229,6 +230,7 @@ Neumorphic:
       nm-btn-bg: "linear-gradient(145deg, rgba(255, 255, 255, 0.04) 0%, #2a2d33 60%, #212429 100%), #2a2d33"
       nm-btn: "0 0 0 2px #2a2d33, 0 0 0 3px rgba(0, 0, 0, 0.45), -5px -5px 10px #383c44, 6px 6px 12px rgba(23, 25, 29, 0.75), inset 1px 1px 2px rgba(255, 255, 255, 0.08), inset -2px -2px 4px rgba(0, 0, 0, 0.3)"
       nm-pressed-accent: "linear-gradient(180deg, rgba(23, 25, 29, 0.55) 0%, rgba(23, 25, 29, 0.08) 18%, rgba(23, 25, 29, 0) 40%), linear-gradient(90deg, rgba(23, 25, 29, 0.5) 0%, rgba(23, 25, 29, 0.06) 16%, rgba(23, 25, 29, 0) 36%, rgba(255, 255, 255, 0) 84%, rgba(255, 255, 255, 0.12) 100%), #6fdcbc"
+      nm-gauge-track: "#212429"
       nm-chart-filter: "drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.5))"
       nm-gauge-filter: "drop-shadow(-2px -2px 2px rgba(255, 255, 255, 0.06)) drop-shadow(3px 3px 3px rgba(0, 0, 0, 0.5))"
       nm-knob-hi: "rgba(255, 255, 255, 0.1)"
@@ -391,7 +393,7 @@ Neumorphic Indigo:
     /* Carte Alarmo : segment actif enfoncé dans un rail creux, clavier en boutons ronds */
     /* Page Énergie : barres en relief, jauges bombées, pastilles de distribution en boutons */
     ha-chart-base { filter: var(--nm-chart-filter); }
-    ha-gauge { filter: var(--nm-gauge-filter); }
+    ha-gauge { filter: var(--nm-gauge-filter); --primary-background-color: var(--nm-gauge-track); }
     .circle-container .circle { box-shadow: var(--nm-btn); background: var(--nm-btn-bg); }
     alarmo-actions-bar { text-shadow: none; }
     /* Piles verticales : les cartes internes perdent leur ombre, on la rend à l'ensemble */
@@ -442,8 +444,9 @@ Neumorphic Indigo:
       nm-btn-bg: "linear-gradient(145deg, #f7f9fb 0%, #f3f5f8 100%)"
       nm-btn: "0 0 0 2px #edf1f4, 0 0 0 3px rgba(13, 39, 80, 0.07), -5px -5px 10px #ffffff, 5px 5px 10px rgba(13, 39, 80, 0.15), inset 1px 1px 1px rgba(255, 255, 255, 0.9), inset -1px -1px 2px rgba(13, 39, 80, 0.03)"
       nm-pressed-accent: "linear-gradient(180deg, rgba(13, 39, 80, 0.3) 0%, rgba(13, 39, 80, 0.08) 18%, rgba(13, 39, 80, 0) 40%), linear-gradient(90deg, rgba(13, 39, 80, 0.26) 0%, rgba(13, 39, 80, 0.06) 16%, rgba(13, 39, 80, 0) 36%, rgba(255, 255, 255, 0) 84%, rgba(255, 255, 255, 0.28) 100%), #6c74d6"
-      nm-chart-filter: "drop-shadow(1px 2px 2px rgba(13, 39, 80, 0.26))"
-      nm-gauge-filter: "drop-shadow(-2px -2px 2px #ffffff) drop-shadow(3px 3px 3px rgba(13, 39, 80, 0.24))"
+      nm-gauge-track: "#dde3e9"
+      nm-chart-filter: "drop-shadow(1px 3px 2px rgba(13, 39, 80, 0.28))"
+      nm-gauge-filter: "drop-shadow(-1px -1px 1px #ffffff) drop-shadow(2px 3px 3px rgba(13, 39, 80, 0.26))"
       nm-knob-hi: "#fafbfd"
       nm-knob-edge: "#e1e6ec"
       nm-knob-filter: "drop-shadow(-5px -5px 6px #ffffff) drop-shadow(6px 6px 7px rgba(13, 39, 80, 0.22))"
@@ -584,6 +587,7 @@ Neumorphic Indigo:
       nm-btn-bg: "linear-gradient(145deg, rgba(255, 255, 255, 0.04) 0%, #2a2d33 60%, #212429 100%), #2a2d33"
       nm-btn: "0 0 0 2px #2a2d33, 0 0 0 3px rgba(0, 0, 0, 0.45), -5px -5px 10px #383c44, 6px 6px 12px rgba(23, 25, 29, 0.75), inset 1px 1px 2px rgba(255, 255, 255, 0.08), inset -2px -2px 4px rgba(0, 0, 0, 0.3)"
       nm-pressed-accent: "linear-gradient(180deg, rgba(23, 25, 29, 0.55) 0%, rgba(23, 25, 29, 0.08) 18%, rgba(23, 25, 29, 0) 40%), linear-gradient(90deg, rgba(23, 25, 29, 0.5) 0%, rgba(23, 25, 29, 0.06) 16%, rgba(23, 25, 29, 0) 36%, rgba(255, 255, 255, 0) 84%, rgba(255, 255, 255, 0.12) 100%), #8f97f2"
+      nm-gauge-track: "#212429"
       nm-chart-filter: "drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.5))"
       nm-gauge-filter: "drop-shadow(-2px -2px 2px rgba(255, 255, 255, 0.06)) drop-shadow(3px 3px 3px rgba(0, 0, 0, 0.5))"
       nm-knob-hi: "rgba(255, 255, 255, 0.1)"
@@ -746,7 +750,7 @@ Neumorphic Ocean:
     /* Carte Alarmo : segment actif enfoncé dans un rail creux, clavier en boutons ronds */
     /* Page Énergie : barres en relief, jauges bombées, pastilles de distribution en boutons */
     ha-chart-base { filter: var(--nm-chart-filter); }
-    ha-gauge { filter: var(--nm-gauge-filter); }
+    ha-gauge { filter: var(--nm-gauge-filter); --primary-background-color: var(--nm-gauge-track); }
     .circle-container .circle { box-shadow: var(--nm-btn); background: var(--nm-btn-bg); }
     alarmo-actions-bar { text-shadow: none; }
     /* Piles verticales : les cartes internes perdent leur ombre, on la rend à l'ensemble */
@@ -797,8 +801,9 @@ Neumorphic Ocean:
       nm-btn-bg: "linear-gradient(145deg, #f7f9fb 0%, #f3f5f8 100%)"
       nm-btn: "0 0 0 2px #edf1f4, 0 0 0 3px rgba(13, 39, 80, 0.07), -5px -5px 10px #ffffff, 5px 5px 10px rgba(13, 39, 80, 0.15), inset 1px 1px 1px rgba(255, 255, 255, 0.9), inset -1px -1px 2px rgba(13, 39, 80, 0.03)"
       nm-pressed-accent: "linear-gradient(180deg, rgba(13, 39, 80, 0.3) 0%, rgba(13, 39, 80, 0.08) 18%, rgba(13, 39, 80, 0) 40%), linear-gradient(90deg, rgba(13, 39, 80, 0.26) 0%, rgba(13, 39, 80, 0.06) 16%, rgba(13, 39, 80, 0) 36%, rgba(255, 255, 255, 0) 84%, rgba(255, 255, 255, 0.28) 100%), #2f8fd1"
-      nm-chart-filter: "drop-shadow(1px 2px 2px rgba(13, 39, 80, 0.26))"
-      nm-gauge-filter: "drop-shadow(-2px -2px 2px #ffffff) drop-shadow(3px 3px 3px rgba(13, 39, 80, 0.24))"
+      nm-gauge-track: "#dde3e9"
+      nm-chart-filter: "drop-shadow(1px 3px 2px rgba(13, 39, 80, 0.28))"
+      nm-gauge-filter: "drop-shadow(-1px -1px 1px #ffffff) drop-shadow(2px 3px 3px rgba(13, 39, 80, 0.26))"
       nm-knob-hi: "#fafbfd"
       nm-knob-edge: "#e1e6ec"
       nm-knob-filter: "drop-shadow(-5px -5px 6px #ffffff) drop-shadow(6px 6px 7px rgba(13, 39, 80, 0.22))"
@@ -939,6 +944,7 @@ Neumorphic Ocean:
       nm-btn-bg: "linear-gradient(145deg, rgba(255, 255, 255, 0.04) 0%, #2a2d33 60%, #212429 100%), #2a2d33"
       nm-btn: "0 0 0 2px #2a2d33, 0 0 0 3px rgba(0, 0, 0, 0.45), -5px -5px 10px #383c44, 6px 6px 12px rgba(23, 25, 29, 0.75), inset 1px 1px 2px rgba(255, 255, 255, 0.08), inset -2px -2px 4px rgba(0, 0, 0, 0.3)"
       nm-pressed-accent: "linear-gradient(180deg, rgba(23, 25, 29, 0.55) 0%, rgba(23, 25, 29, 0.08) 18%, rgba(23, 25, 29, 0) 40%), linear-gradient(90deg, rgba(23, 25, 29, 0.5) 0%, rgba(23, 25, 29, 0.06) 16%, rgba(23, 25, 29, 0) 36%, rgba(255, 255, 255, 0) 84%, rgba(255, 255, 255, 0.12) 100%), #5db4ee"
+      nm-gauge-track: "#212429"
       nm-chart-filter: "drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.5))"
       nm-gauge-filter: "drop-shadow(-2px -2px 2px rgba(255, 255, 255, 0.06)) drop-shadow(3px 3px 3px rgba(0, 0, 0, 0.5))"
       nm-knob-hi: "rgba(255, 255, 255, 0.1)"
@@ -1101,7 +1107,7 @@ Neumorphic Amber:
     /* Carte Alarmo : segment actif enfoncé dans un rail creux, clavier en boutons ronds */
     /* Page Énergie : barres en relief, jauges bombées, pastilles de distribution en boutons */
     ha-chart-base { filter: var(--nm-chart-filter); }
-    ha-gauge { filter: var(--nm-gauge-filter); }
+    ha-gauge { filter: var(--nm-gauge-filter); --primary-background-color: var(--nm-gauge-track); }
     .circle-container .circle { box-shadow: var(--nm-btn); background: var(--nm-btn-bg); }
     alarmo-actions-bar { text-shadow: none; }
     /* Piles verticales : les cartes internes perdent leur ombre, on la rend à l'ensemble */
@@ -1152,8 +1158,9 @@ Neumorphic Amber:
       nm-btn-bg: "linear-gradient(145deg, #f7f9fb 0%, #f3f5f8 100%)"
       nm-btn: "0 0 0 2px #edf1f4, 0 0 0 3px rgba(13, 39, 80, 0.07), -5px -5px 10px #ffffff, 5px 5px 10px rgba(13, 39, 80, 0.15), inset 1px 1px 1px rgba(255, 255, 255, 0.9), inset -1px -1px 2px rgba(13, 39, 80, 0.03)"
       nm-pressed-accent: "linear-gradient(180deg, rgba(13, 39, 80, 0.3) 0%, rgba(13, 39, 80, 0.08) 18%, rgba(13, 39, 80, 0) 40%), linear-gradient(90deg, rgba(13, 39, 80, 0.26) 0%, rgba(13, 39, 80, 0.06) 16%, rgba(13, 39, 80, 0) 36%, rgba(255, 255, 255, 0) 84%, rgba(255, 255, 255, 0.28) 100%), #d98b17"
-      nm-chart-filter: "drop-shadow(1px 2px 2px rgba(13, 39, 80, 0.26))"
-      nm-gauge-filter: "drop-shadow(-2px -2px 2px #ffffff) drop-shadow(3px 3px 3px rgba(13, 39, 80, 0.24))"
+      nm-gauge-track: "#dde3e9"
+      nm-chart-filter: "drop-shadow(1px 3px 2px rgba(13, 39, 80, 0.28))"
+      nm-gauge-filter: "drop-shadow(-1px -1px 1px #ffffff) drop-shadow(2px 3px 3px rgba(13, 39, 80, 0.26))"
       nm-knob-hi: "#fafbfd"
       nm-knob-edge: "#e1e6ec"
       nm-knob-filter: "drop-shadow(-5px -5px 6px #ffffff) drop-shadow(6px 6px 7px rgba(13, 39, 80, 0.22))"
@@ -1294,6 +1301,7 @@ Neumorphic Amber:
       nm-btn-bg: "linear-gradient(145deg, rgba(255, 255, 255, 0.04) 0%, #2a2d33 60%, #212429 100%), #2a2d33"
       nm-btn: "0 0 0 2px #2a2d33, 0 0 0 3px rgba(0, 0, 0, 0.45), -5px -5px 10px #383c44, 6px 6px 12px rgba(23, 25, 29, 0.75), inset 1px 1px 2px rgba(255, 255, 255, 0.08), inset -2px -2px 4px rgba(0, 0, 0, 0.3)"
       nm-pressed-accent: "linear-gradient(180deg, rgba(23, 25, 29, 0.55) 0%, rgba(23, 25, 29, 0.08) 18%, rgba(23, 25, 29, 0) 40%), linear-gradient(90deg, rgba(23, 25, 29, 0.5) 0%, rgba(23, 25, 29, 0.06) 16%, rgba(23, 25, 29, 0) 36%, rgba(255, 255, 255, 0) 84%, rgba(255, 255, 255, 0.12) 100%), #f2b44f"
+      nm-gauge-track: "#212429"
       nm-chart-filter: "drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.5))"
       nm-gauge-filter: "drop-shadow(-2px -2px 2px rgba(255, 255, 255, 0.06)) drop-shadow(3px 3px 3px rgba(0, 0, 0, 0.5))"
       nm-knob-hi: "rgba(255, 255, 255, 0.1)"
@@ -1456,7 +1464,7 @@ Neumorphic Rose:
     /* Carte Alarmo : segment actif enfoncé dans un rail creux, clavier en boutons ronds */
     /* Page Énergie : barres en relief, jauges bombées, pastilles de distribution en boutons */
     ha-chart-base { filter: var(--nm-chart-filter); }
-    ha-gauge { filter: var(--nm-gauge-filter); }
+    ha-gauge { filter: var(--nm-gauge-filter); --primary-background-color: var(--nm-gauge-track); }
     .circle-container .circle { box-shadow: var(--nm-btn); background: var(--nm-btn-bg); }
     alarmo-actions-bar { text-shadow: none; }
     /* Piles verticales : les cartes internes perdent leur ombre, on la rend à l'ensemble */
@@ -1507,8 +1515,9 @@ Neumorphic Rose:
       nm-btn-bg: "linear-gradient(145deg, #f7f9fb 0%, #f3f5f8 100%)"
       nm-btn: "0 0 0 2px #edf1f4, 0 0 0 3px rgba(13, 39, 80, 0.07), -5px -5px 10px #ffffff, 5px 5px 10px rgba(13, 39, 80, 0.15), inset 1px 1px 1px rgba(255, 255, 255, 0.9), inset -1px -1px 2px rgba(13, 39, 80, 0.03)"
       nm-pressed-accent: "linear-gradient(180deg, rgba(13, 39, 80, 0.3) 0%, rgba(13, 39, 80, 0.08) 18%, rgba(13, 39, 80, 0) 40%), linear-gradient(90deg, rgba(13, 39, 80, 0.26) 0%, rgba(13, 39, 80, 0.06) 16%, rgba(13, 39, 80, 0) 36%, rgba(255, 255, 255, 0) 84%, rgba(255, 255, 255, 0.28) 100%), #d25283"
-      nm-chart-filter: "drop-shadow(1px 2px 2px rgba(13, 39, 80, 0.26))"
-      nm-gauge-filter: "drop-shadow(-2px -2px 2px #ffffff) drop-shadow(3px 3px 3px rgba(13, 39, 80, 0.24))"
+      nm-gauge-track: "#dde3e9"
+      nm-chart-filter: "drop-shadow(1px 3px 2px rgba(13, 39, 80, 0.28))"
+      nm-gauge-filter: "drop-shadow(-1px -1px 1px #ffffff) drop-shadow(2px 3px 3px rgba(13, 39, 80, 0.26))"
       nm-knob-hi: "#fafbfd"
       nm-knob-edge: "#e1e6ec"
       nm-knob-filter: "drop-shadow(-5px -5px 6px #ffffff) drop-shadow(6px 6px 7px rgba(13, 39, 80, 0.22))"
@@ -1649,6 +1658,7 @@ Neumorphic Rose:
       nm-btn-bg: "linear-gradient(145deg, rgba(255, 255, 255, 0.04) 0%, #2a2d33 60%, #212429 100%), #2a2d33"
       nm-btn: "0 0 0 2px #2a2d33, 0 0 0 3px rgba(0, 0, 0, 0.45), -5px -5px 10px #383c44, 6px 6px 12px rgba(23, 25, 29, 0.75), inset 1px 1px 2px rgba(255, 255, 255, 0.08), inset -2px -2px 4px rgba(0, 0, 0, 0.3)"
       nm-pressed-accent: "linear-gradient(180deg, rgba(23, 25, 29, 0.55) 0%, rgba(23, 25, 29, 0.08) 18%, rgba(23, 25, 29, 0) 40%), linear-gradient(90deg, rgba(23, 25, 29, 0.5) 0%, rgba(23, 25, 29, 0.06) 16%, rgba(23, 25, 29, 0) 36%, rgba(255, 255, 255, 0) 84%, rgba(255, 255, 255, 0.12) 100%), #f080a8"
+      nm-gauge-track: "#212429"
       nm-chart-filter: "drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.5))"
       nm-gauge-filter: "drop-shadow(-2px -2px 2px rgba(255, 255, 255, 0.06)) drop-shadow(3px 3px 3px rgba(0, 0, 0, 0.5))"
       nm-knob-hi: "rgba(255, 255, 255, 0.1)"

@@ -87,7 +87,7 @@ ha-card.active ha-tile-icon[interactive] { background: var(--nm-bg); box-shadow:
 /* Carte Alarmo : segment actif enfoncé dans un rail creux, clavier en boutons ronds */
 /* Page Énergie : barres en relief, jauges bombées, pastilles de distribution en boutons */
 ha-chart-base { filter: var(--nm-chart-filter); }
-ha-gauge { filter: var(--nm-gauge-filter); }
+ha-gauge { filter: var(--nm-gauge-filter); --primary-background-color: var(--nm-gauge-track); }
 .circle-container .circle { box-shadow: var(--nm-btn); background: var(--nm-btn-bg); }
 alarmo-actions-bar { text-shadow: none; }
 /* Piles verticales : les cartes internes perdent leur ombre, on la rend à l'ensemble */
@@ -208,9 +208,10 @@ def mode_vars(mode, accent):
         f"linear-gradient(90deg, {rgba(sd, 0.26 if mode == 'light' else 0.5)} 0%, {rgba(sd, 0.06)} 16%, {rgba(sd, 0)} 36%, rgba(255, 255, 255, 0) 84%, {hi} 100%), {acc}"
     )
     # Relief des graphiques et jauges (page Énergie)
+    v["nm-gauge-track"] = "#dde3e9" if mode == "light" else s["track"]
     if mode == "light":
-        v["nm-chart-filter"] = f"drop-shadow(1px 2px 2px {rgba(sd, 0.26)})"
-        v["nm-gauge-filter"] = f"drop-shadow(-2px -2px 2px {sl}) drop-shadow(3px 3px 3px {rgba(sd, 0.24)})"
+        v["nm-chart-filter"] = f"drop-shadow(1px 3px 2px {rgba(sd, 0.28)})"
+        v["nm-gauge-filter"] = f"drop-shadow(-1px -1px 1px {sl}) drop-shadow(2px 3px 3px {rgba(sd, 0.26)})"
     else:
         v["nm-chart-filter"] = "drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.5))"
         v["nm-gauge-filter"] = f"drop-shadow(-2px -2px 2px {rgba('#ffffff', 0.06)}) drop-shadow(3px 3px 3px rgba(0, 0, 0, 0.5))"
