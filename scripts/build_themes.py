@@ -85,6 +85,10 @@ ha-tile-icon { border-radius: 50%; }
 ha-tile-icon[interactive] { --tile-icon-size: 30px; background: var(--nm-btn-bg); box-shadow: var(--nm-btn); --tile-icon-opacity: 0; }
 ha-card.active ha-tile-icon[interactive] { background: var(--nm-bg); box-shadow: var(--nm-inset-sm); }
 /* Carte Alarmo : segment actif enfoncé dans un rail creux, clavier en boutons ronds */
+/* Page Énergie : barres en relief, jauges bombées, pastilles de distribution en boutons */
+ha-chart-base { filter: var(--nm-chart-filter); }
+ha-gauge { filter: var(--nm-gauge-filter); }
+.circle-container .circle { box-shadow: var(--nm-btn); background: var(--nm-btn-bg); }
 alarmo-actions-bar { text-shadow: none; }
 /* Piles verticales : les cartes internes perdent leur ombre, on la rend à l'ensemble */
 :host(hui-vertical-stack-card) { display: block; background: var(--nm-bg); border-radius: var(--nm-radius); box-shadow: var(--nm-raised); overflow: hidden; }
@@ -203,6 +207,13 @@ def mode_vars(mode, accent):
         f"linear-gradient(180deg, {rgba(sd, 0.30 if mode == 'light' else 0.55)} 0%, {rgba(sd, 0.08)} 18%, {rgba(sd, 0)} 40%), "
         f"linear-gradient(90deg, {rgba(sd, 0.26 if mode == 'light' else 0.5)} 0%, {rgba(sd, 0.06)} 16%, {rgba(sd, 0)} 36%, rgba(255, 255, 255, 0) 84%, {hi} 100%), {acc}"
     )
+    # Relief des graphiques et jauges (page Énergie)
+    if mode == "light":
+        v["nm-chart-filter"] = f"drop-shadow(1px 2px 2px {rgba(sd, 0.26)})"
+        v["nm-gauge-filter"] = f"drop-shadow(-2px -2px 2px {sl}) drop-shadow(3px 3px 3px {rgba(sd, 0.24)})"
+    else:
+        v["nm-chart-filter"] = "drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.5))"
+        v["nm-gauge-filter"] = f"drop-shadow(-2px -2px 2px {rgba('#ffffff', 0.06)}) drop-shadow(3px 3px 3px rgba(0, 0, 0, 0.5))"
     v["nm-knob-hi"] = "#fafbfd" if mode == "light" else rgba("#ffffff", 0.10)
     v["nm-knob-edge"] = "#e1e6ec" if mode == "light" else s["track"]
     v["nm-knob-filter"] = (f"drop-shadow(-5px -5px 6px {sl}) drop-shadow(6px 6px 7px " + (rgba(sd, 0.22) if mode == "light" else rgba(sd, 0.9)) + ")")
