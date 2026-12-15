@@ -25,15 +25,15 @@ ACCENTS = {
 
 SURFACES = {
     "light": {
-        "bg": "#eff1f4",
-        "shadow_dark": "#bfc4cc",
+        "bg": "#edf1f4",
+        "shadow_dark": "#0d2750",
         "shadow_light": "#ffffff",
-        "text": "#3b4150",
-        "text2": "#7a808c",
+        "text": "#4b5262",
+        "text2": "#858b97",
         "disabled": "#aab0ba",
         "divider": "rgba(110, 118, 135, 0.16)",
-        "track": "#e2e5ea",
-        "scrim": "rgba(239, 241, 244, 0.75)",
+        "track": "#e3e7ec",
+        "scrim": "rgba(237, 241, 244, 0.75)",
         "warning": "#e6b93f",
         "error": "#e57b7b",
         "success": "#43b894",
@@ -71,20 +71,31 @@ ha-tab-group-tab::part(base) {
 }
 ha-tab-group-tab[active]::part(base) {
   background: var(--nm-bg);
-  box-shadow: var(--nm-raised-sm), var(--nm-glow);
+  box-shadow: var(--nm-inset-sm);
   color: var(--primary-color);
 }
 """,
     # Cartes : icône de tuile active avec halo d'accent
     "card-mod-card": """\
-ha-card { transition: box-shadow .25s ease; }
-ha-card.active ha-tile-icon { border-radius: 50%; box-shadow: var(--nm-glow); }
+ha-card { transition: box-shadow .25s ease; text-shadow: var(--nm-engrave-text); }
+ha-tile-icon, ha-state-icon, ha-icon, ha-svg-icon, state-badge { filter: var(--nm-engrave-icon); }
+ha-card.active ha-tile-icon { border-radius: 50%; box-shadow: var(--nm-inset-sm); }
+ha-state-control-climate-temperature { position: relative; isolation: isolate; }
+ha-state-control-climate-temperature::before {
+  content: ""; position: absolute; inset: 13%; border-radius: 50%;
+  box-shadow: var(--nm-knob-well); z-index: -1; pointer-events: none;
+}
+ha-state-control-climate-temperature::after {
+  content: ""; position: absolute; inset: 17%; border-radius: 50%;
+  background: var(--nm-knob-disc-bg); box-shadow: var(--nm-knob-disc);
+  z-index: -1; pointer-events: none;
+}
 """,
     # Barre latérale : entrée sélectionnée en pastille en relief + halo
     "card-mod-sidebar": """\
 ha-list-item-button.selected {
   border-radius: 999px;
-  box-shadow: var(--nm-raised-sm), var(--nm-glow);
+  box-shadow: var(--nm-inset-sm);
 }
 """,
 }
@@ -131,15 +142,38 @@ def mode_vars(mode, accent):
     v["nm-accent"] = acc
     # Éclairage peu incliné : reflet haut/gauche marqué, ombre bas/droite courte et atténuée.
     # Un biseau interne (reflet + ombrage de 1 px) donne l'aspect « argile » des tuiles.
-    sd_soft = rgba(sd, 0.7)
+    # Ombres nettes (guide « Shadow 1 / Shadow 2 ») : bords plus francs, creux = ombres inversées.
     if mode == "light":
-        bevel = f"inset 1px 1px 2px {rgba('#ffffff', 0.95)}, inset -1px -1px 2px {rgba(sd, 0.35)}"
+        dk = rgba(sd, 0.16)
+        bevel = f"inset 1px 1px 1px {rgba('#ffffff', 0.9)}, inset -1px -1px 1px {rgba(sd, 0.10)}"
+        eng_text = f"1px 1px 1px {rgba('#ffffff', 0.95)}, -1px -1px 1px {rgba(sd, 0.12)}"
+        eng_icon = f"drop-shadow(1px 1px 0 {rgba('#ffffff', 0.95)}) drop-shadow(-1px -1px 0 {rgba(sd, 0.16)})"
+        well_dark, well_light = rgba(sd, 0.20), "#ffffff"
+        disc = "radial-gradient(circle at 32% 26%, #ffffff 0%, var(--nm-bg) 62%, #e3e8ee 100%)"
+        disc_bevel = f"inset 1px 1px 2px #ffffff, inset -2px -2px 3px {rgba(sd, 0.08)}"
     else:
-        bevel = f"inset 1px 1px 2px {rgba('#ffffff', 0.07)}, inset -1px -1px 2px {rgba('#000000', 0.35)}"
-    v["nm-raised"] = f"-6px -6px 12px {sl}, 4px 4px 10px {sd_soft}, {bevel}"
-    v["nm-raised-sm"] = f"-4px -4px 8px {sl}, 3px 3px 7px {sd_soft}, {bevel}"
-    v["nm-inset"] = f"inset 5px 5px 10px {sd_soft}, inset -5px -5px 10px {sl}"
-    v["nm-inset-sm"] = f"inset 3px 3px 6px {sd_soft}, inset -3px -3px 6px {sl}"
+        dk = rgba(sd, 0.75)
+        bevel = f"inset 1px 1px 1px {rgba('#ffffff', 0.07)}, inset -1px -1px 1px {rgba('#000000', 0.35)}"
+        eng_text = f"1px 1px 1px {rgba('#ffffff', 0.06)}, -1px -1px 1px {rgba('#000000', 0.45)}"
+        eng_icon = f"drop-shadow(1px 1px 0 {rgba('#ffffff', 0.07)}) drop-shadow(-1px -1px 0 {rgba('#000000', 0.5)})"
+        well_dark, well_light = rgba(sd, 0.9), sl
+        disc = f"radial-gradient(circle at 32% 26%, {sl} 0%, var(--nm-bg) 62%, {s['track']} 100%)"
+        disc_bevel = f"inset 1px 1px 2px {rgba('#ffffff', 0.08)}, inset -2px -2px 3px {rgba('#000000', 0.3)}"
+    v["nm-raised"] = f"-5px -5px 9px {sl}, 4px 4px 9px {dk}, {bevel}"
+    v["nm-raised-sm"] = f"-3px -3px 6px {sl}, 3px 3px 6px {dk}, {bevel}"
+    v["nm-inset"] = f"inset 4px 4px 8px {dk}, inset -4px -4px 8px {sl}"
+    v["nm-inset-sm"] = f"inset 2px 2px 5px {dk}, inset -2px -2px 5px {sl}"
+    v["nm-engrave-text"] = eng_text
+    v["nm-engrave-icon"] = eng_icon
+    v["nm-knob-well"] = f"inset 8px 8px 16px {well_dark}, inset -8px -8px 16px {well_light}"
+    v["nm-knob-disc"] = f"-7px -7px 14px {sl}, 8px 8px 16px {rgba(sd, 0.22) if mode == 'light' else rgba(sd, 0.9)}, {disc_bevel}"
+    v["nm-knob-disc-bg"] = disc
+    # Glissières creuses (curseurs, interrupteurs) : la partie inactive est un rail en creux
+    v["control-slider-background"] = s["track"]
+    v["control-slider-background-opacity"] = "1"
+    v["control-slider-inset-shadow"] = "var(--nm-inset-sm)"
+    v["control-circular-slider-background"] = s["track"]
+    v["control-circular-slider-background-opacity"] = "1"
     v["nm-glow"] = f"0 0 14px {rgba(acc, 0.6)}"
     v["nm-accent-soft"] = rgba(acc, 0.22)
 
