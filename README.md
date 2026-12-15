@@ -50,6 +50,10 @@ The theme is complete without any extra dependency. If [card-mod](https://github
 is installed, the theme also styles the dashboard tabs as raised pills, the selected sidebar entry,
 and adds an accent glow on active tile icons.
 
+## Companion cards
+
+[ha-neumorphic-cards](https://github.com/gaetan-cordonnier/ha-neumorphic-cards) provides Lovelace cards (thermostat, vertical and horizontal gauges, switch) built on this theme's `--nm-*` tokens.
+
 ## Custom cards
 
 The theme exposes `--nm-*` tokens (raised / inset shadows, glow, radius, accent) that you can use in
