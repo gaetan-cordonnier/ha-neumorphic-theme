@@ -79,7 +79,9 @@ ha-tab-group-tab[active]::part(base) {
     "card-mod-card": """\
 ha-card { transition: box-shadow .25s ease; text-shadow: var(--nm-engrave-text); }
 ha-tile-icon, ha-state-icon, ha-icon, ha-svg-icon, state-badge { filter: var(--nm-engrave-icon); }
-ha-card.active ha-tile-icon { border-radius: 50%; box-shadow: var(--nm-inset-sm); }
+/* Bouton inactif : rond, en relief, bombé ; bouton actif / appuyé : en creux */
+ha-tile-icon { border-radius: 50%; background: var(--nm-btn-bg); box-shadow: var(--nm-btn); --tile-icon-opacity: 0; }
+ha-card.active ha-tile-icon { background: var(--nm-bg); box-shadow: var(--nm-inset-sm); }
 ha-state-control-climate-temperature { position: relative; isolation: isolate; }
 ha-state-control-climate-temperature::before {
   content: ""; position: absolute; inset: 13%; border-radius: 50%;
@@ -169,6 +171,12 @@ def mode_vars(mode, accent):
     v["nm-engrave-text"] = eng_text
     v["nm-engrave-icon"] = eng_icon
     v["nm-knob-well"] = f"inset 8px 8px 16px {well_dark}, inset -8px -8px 16px {well_light}"
+    if mode == "light":
+        v["nm-btn-bg"] = "linear-gradient(145deg, #ffffff 0%, #f2f5f8 55%, #e6eaef 100%)"
+        v["nm-btn"] = f"-6px -6px 12px {sl}, 6px 6px 12px {dk}, inset 1px 1px 2px #ffffff, inset -2px -2px 4px {rgba(sd, 0.06)}"
+    else:
+        v["nm-btn-bg"] = f"linear-gradient(145deg, {rgba('#ffffff', 0.07)} 0%, {s['bg']} 55%, {s['track']} 100%), {s['bg']}"
+        v["nm-btn"] = f"-5px -5px 10px {sl}, 6px 6px 12px {dk}, inset 1px 1px 2px {rgba('#ffffff', 0.08)}, inset -2px -2px 4px {rgba('#000000', 0.3)}"
     v["nm-knob-hi"] = "#fafbfd" if mode == "light" else rgba("#ffffff", 0.10)
     v["nm-knob-edge"] = "#e1e6ec" if mode == "light" else s["track"]
     v["nm-knob-filter"] = (f"drop-shadow(-5px -5px 6px {sl}) drop-shadow(6px 6px 7px " + (rgba(sd, 0.22) if mode == "light" else rgba(sd, 0.9)) + ")")
