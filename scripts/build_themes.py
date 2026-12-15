@@ -105,17 +105,22 @@ alarmo-button.numberKey, alarmo-button.clear {
 }
 ha-state-control-climate-temperature { position: relative; isolation: isolate; }
 ha-state-control-climate-temperature::before {
-  content: ""; position: absolute; inset: 13%; border-radius: 50%;
+  content: ""; position: absolute; inset: 15.6%; border-radius: 50%;
   box-shadow: var(--nm-knob-well); z-index: -1; pointer-events: none;
 }
 ha-state-control-climate-temperature::after {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(ellipse 33% 33% at 50% 50%, var(--nm-knob-hi) 0, var(--nm-bg) 65%, var(--nm-knob-edge) 98%, transparent 100%),
+  background: radial-gradient(ellipse 33% 33% at 50% 50%, var(--nm-knob-hi) 0, var(--nm-bg) 80%, var(--nm-knob-edge) 99%, transparent 100%),
     radial-gradient(ellipse 8.14% 8.14% at 39.3% 87.5%, var(--nm-knob-hi) 0, var(--nm-bg) 55%, var(--nm-knob-edge) 85%, var(--nm-bg) 88%, var(--nm-knob-ring) 91%, var(--nm-knob-ring) 95%, transparent 96%),
     radial-gradient(ellipse 8.14% 8.14% at 60.7% 87.5%, var(--nm-knob-hi) 0, var(--nm-bg) 55%, var(--nm-knob-edge) 85%, var(--nm-bg) 88%, var(--nm-knob-ring) 91%, var(--nm-knob-ring) 95%, transparent 96%);
   filter: var(--nm-knob-filter);
 }
 ha-state-control-climate-temperature { --ha-outlined-icon-button-outline-color: transparent; --ha-icon-button-border: none; }
+/* Thermostat placé dans une pile : on lui rend sa tuile en relief */
+:host(hui-thermostat-card) ha-card { box-shadow: var(--nm-raised) !important; border-radius: var(--nm-radius) !important; background: var(--nm-bg) !important; }
+/* Boutons personnalisés à texte blanc (actifs) : pas de gravure floue, un fin liseré net */
+ha-card.type-custom-button-card[style*="color:#fff"], ha-card.type-custom-button-card[style*="color: rgb(255, 255, 255)"] { text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.28); }
+ha-card.type-custom-button-card[style*="color:#fff"] *, ha-card.type-custom-button-card[style*="color: rgb(255, 255, 255)"] * { filter: none; }
 """,
     # Barre latérale : entrée sélectionnée en pastille en relief + halo
     "card-mod-sidebar": """\
@@ -191,7 +196,7 @@ def mode_vars(mode, accent):
     v["nm-inset-sm"] = f"inset 2px 2px 5px {dk}, inset -2px -2px 5px {sl}"
     v["nm-engrave-text"] = eng_text
     v["nm-engrave-icon"] = eng_icon
-    v["nm-knob-well"] = f"inset 8px 8px 16px {well_dark}, inset -8px -8px 16px {well_light}"
+    v["nm-knob-well"] = f"inset 3px 3px 5px {well_dark}, inset -3px -3px 5px {well_light}, 0 0 0 1px {rgba(sd, 0.06) if mode == 'light' else rgba('#000000', 0.4)}"
     # Liseré gris très fin : le vide entre le bouton plein et son alésage
     ring = rgba(sd, 0.07) if mode == "light" else rgba("#000000", 0.45)
     v["nm-knob-ring"] = ring
@@ -216,8 +221,8 @@ def mode_vars(mode, accent):
         v["nm-chart-filter"] = "drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.5))"
         v["nm-gauge-filter"] = f"drop-shadow(-1px -1px 0.5px rgba(0, 0, 0, 0.5)) drop-shadow(1.5px 1.5px 0.5px {rgba('#ffffff', 0.08)})"
     v["nm-knob-hi"] = "#fafbfd" if mode == "light" else rgba("#ffffff", 0.10)
-    v["nm-knob-edge"] = "#e1e6ec" if mode == "light" else s["track"]
-    v["nm-knob-filter"] = (f"drop-shadow(-5px -5px 6px {sl}) drop-shadow(6px 6px 7px " + (rgba(sd, 0.22) if mode == "light" else rgba(sd, 0.9)) + ")")
+    v["nm-knob-edge"] = "#e9eef2" if mode == "light" else s["track"]
+    v["nm-knob-filter"] = (f"drop-shadow(-3px -3px 4px {sl}) drop-shadow(4px 4px 5px " + (rgba(sd, 0.22) if mode == "light" else rgba(sd, 0.9)) + ")")
     v["nm-knob-disc"] = f"-7px -7px 14px {sl}, 8px 8px 16px {rgba(sd, 0.22) if mode == 'light' else rgba(sd, 0.9)}, {disc_bevel}"
     v["nm-knob-disc-bg"] = disc
     # Glissières creuses (curseurs, interrupteurs) : la partie inactive est un rail en creux
