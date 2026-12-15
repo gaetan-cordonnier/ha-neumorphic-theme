@@ -97,7 +97,7 @@ div.t > label.la, div.t > label.ld { background: var(--nm-bg); cursor: pointer; 
 div.t > label.ld { box-shadow: var(--nm-raised-sm); }
 div.t > label.la { box-shadow: var(--nm-inset-sm); }
 alarmo-card { --selected-color: var(--nm-pressed-accent); }
-alarmo-actions-bar { border-radius: 16px; box-shadow: var(--nm-inset-sm); }
+alarmo-actions-bar { display: block; margin: 0 14px; border-radius: 16px; box-shadow: var(--nm-inset-sm); }
 alarmo-button.numberKey, alarmo-button.clear {
   --alarmo-button-border-radius: 50%; --alarmo-button-border-color: transparent;
   --alarmo-button-background-color: var(--nm-btn-bg); --alarmo-button-color: var(--primary-text-color);
