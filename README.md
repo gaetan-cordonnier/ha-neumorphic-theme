@@ -17,7 +17,7 @@ Design references are kept in [docs/inspiration](docs/inspiration).
 
 | Theme | Accent |
 |---|---|
-| Neumorphic | Indigo in light mode, mint in dark mode (default) |
+| Neumorphic | Violet in light mode, mint in dark mode (default) |
 | Neumorphic Indigo | Indigo |
 | Neumorphic Ocean | Blue |
 | Neumorphic Amber | Amber |

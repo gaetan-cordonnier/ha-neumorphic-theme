@@ -16,7 +16,7 @@ OUT = Path(__file__).resolve().parent.parent / "themes" / "neumorphic.yaml"
 
 # Accents : (clair, sombre, texte sur accent clair, texte sur accent sombre)
 ACCENTS = {
-    "Neumorphic": ("#3f5be0", "#6fdcbc", "#ffffff", "#0d2a21"),  # Indigo en clair, menthe en sombre (défaut)
+    "Neumorphic": ("#7c3aed", "#6fdcbc", "#ffffff", "#0d2a21"),  # Violet en clair, menthe en sombre (défaut)
     "Neumorphic Indigo": ("#6c74d6", "#8f97f2", "#ffffff", "#1d2030"),
     "Neumorphic Ocean": ("#2f8fd1", "#5db4ee", "#ffffff", "#12212e"),
     "Neumorphic Amber": ("#d98b17", "#f2b44f", "#ffffff", "#2a1e08"),
